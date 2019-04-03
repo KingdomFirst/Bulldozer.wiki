@@ -248,6 +248,7 @@ GroupNamedLocation               /* String [Optional] */
 GroupDayOfWeek                   /* String [Optional] */
 GroupTime                        /* String [Optional] */
 GroupDescription                 /* String [Optional] */
+GroupCapacity                    /* Int [Optional] */
 ```
 ##### Any Additional Fields will be Group Attributes
 
