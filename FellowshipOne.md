@@ -2,7 +2,7 @@ This explains and highlights the data mapping from FellowshipOne (F1) to Rock.  
 
 Before starting the import, you'll need to run the [MdfPreimportFix.sql](https://github.com/KingdomFirst/Bulldozer/blob/master/Bulldozer.FellowshipOne/MdfPreimportFix.sql) script to fix certain data pointers that OrcaMDF has trouble reading otherwise.  The FellowshipOne MDF will have to be mounted to a SQL instance to run the script.
 
-Additionally, if your F1 client is multi-site, you'll need to add the Rock.Campus names and shortcodes so those campuses can be matched to Group and Financial records.  A sample sql file to insert to Rock can be found [here](https://github.com/KingdomFirst/Bulldozer/blob/master/Bulldozer.FellowshipOne/SampleCampusInsert.sql)
+Additionally, if your F1 client is multi-site, you'll need to add the Rock.Campus names and shortcodes so those campuses can be matched to Group and Financial records.  A sample sql file to insert Campuses to Rock can be found [here](https://github.com/KingdomFirst/Bulldozer/blob/master/Bulldozer.FellowshipOne/SampleCampusInsert.sql).
 
 Note: Rock entity types and columns are referenced with capital letters for easier SQL lookups (ex: Person.FirstName).
 
