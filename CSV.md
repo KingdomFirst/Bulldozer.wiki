@@ -53,6 +53,8 @@ SecurityNote
 
 Note: The power of the five carets is that the Defined Type list created for an attribute can be used by multiple Defined Value Attributes. This is helpful if there are attributes used as surveys which have the same options used multiple times.
 
+`ORDER BY [FamilyName], [FamilyId], [FamilyRole], [DateOfBirth], [Gender], [PersonId]`
+
 #### 02 - Family.csv
 ```
 FamilyId
@@ -73,6 +75,7 @@ SecondaryZip
 SecondaryCountry
 ```
 
+`ORDER BY [FamilyName], [FamilyId]`
 
 ### Contributions
 
@@ -273,6 +276,8 @@ GroupMemberRole                  /* String [Optional] */
 GroupMemberActive                /* "YES" | "NO" | "PENDING" [Optional, Default */
 ```
 
+`ORDER BY [GroupMemberGroupId], [GroupMemberId]`
+
 #### 11 - Relationship.csv
 ```
 GroupMemberId                    /* String [Required] */
@@ -325,6 +330,7 @@ UserLoginAuthenticationType      /* String [Required] */
 UserLoginIsConfirmed             /* "TRUE" | "FALSE" | 1 | 0 [Optional Default=TRUE] */
 ```
 
+`ORDER BY [UserLoginPersonId], [UserLoginId]`
 
 ### Content Channels
 
@@ -464,6 +470,8 @@ AttributeEntityTypeQualifierName  /* String [Optional] */
 AttributeEntityTypeQualifierValue /* String | Int [Optional] */
 ```
 
+`ORDER BY [AttributeEntityTypeName], [AttributeCategoryName], [AttributeRockKey]`
+
 #### 24 - EntityAttributeValue.csv
 
 ```
@@ -475,7 +483,7 @@ AttributeValueEntityId            /* String | Int [Required] */
 AttributeValue                    /* String [Required] */
 ```
 
-Note: Sort by the AttributeEntityTypeName, AttributeId, AttributeRockKey, then AttributeValueEntityId
+`ORDER BY [AttributeEntityTypeName], [AttributeId], [AttributeRockKey], [AttributeValueEntityId]`
 
 #### 25 - ConnectionRequest.csv
 
