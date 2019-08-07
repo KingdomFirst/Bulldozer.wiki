@@ -509,3 +509,5 @@ ActivityNote
 ActivityDate
 ConnectorId
 ```
+
+`ORDER BY [ConnectionType], [OpportunityName], [OpportunityForeignKey], [RequestForeignKey]`
