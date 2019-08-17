@@ -426,6 +426,7 @@ PrayerRequestApprovedById          /* String [Optional] */
 PrayerRequestCreatedById           /* String [Optional] */
 PrayerRequestRequestedById         /* String [Optional] */
 PrayerRequestAnswerText            /* String [Optional] */
+PrayerRequestCampus                /* String [Optional] */
 ```
 
 #### 20 - PreviousLastName.csv
