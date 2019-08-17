@@ -236,7 +236,7 @@ GroupType                        /* Guid | Int | String [Required] */
 GroupParentGroupId               /* String | Int [Optional] */
 GroupActive                      /* "YES" | "NO" [Optional] */
 GroupOrder                       /* Int [Optional] */
-GroupCampus                      /* String [Required] */
+GroupCampus                      /* String [Optional] */
 GroupAddress                     /* String [Optional] */
 GroupAddress2                    /* String [Optional] */
 GroupCity                        /* String [Optional] */
@@ -318,6 +318,7 @@ MetricNote
 
 ```
 CommonAuthentication Types:
+Rock.Security.Authentication.Database - Password should be blank if Keys don't match.  Blank database passwords will be set as not confirmed.
 Rock.Security.Authentication.ActiveDirectory - Password should be blank
 ```
 ```
