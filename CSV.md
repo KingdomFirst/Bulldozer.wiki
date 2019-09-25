@@ -81,7 +81,7 @@ SecondaryCountry
 
 #### 03 - Account.csv
 ```
-FinancialFundID
+FinancialFundId
 FinancialFundName
 FinancialFundDescription
 FinancialFundGLAccount
@@ -89,9 +89,10 @@ FinancialFundIsActive
 FinancialFundStartDate
 FinancialFundEndDate
 FinancialFundOrder
-FinancialFundParentID
+FinancialFundParentId
 FinancialFundPublicName
 FinancialFundIsTaxDeductible
+FinancialFundCampusName
 ```
 ##### Any Additional Fields will be Account Attributes
 
@@ -106,7 +107,7 @@ Note: The power of the five carets is that the Defined Type list created for an 
 
 #### 04 - Batch.csv
 ```
-BatchID
+BatchId
 BatchName
 BatchDate
 BatchAmount
@@ -124,7 +125,7 @@ Note: The power of the five carets is that the Defined Type list created for an 
 
 #### 05 - Pledge.csv
 ```
-IndividualID
+IndividualId
 FundName
 SubFundName
 FundGLAccount
@@ -141,7 +142,7 @@ PledgeModifiedDate
 ```
 #### 06 - Contribution.csv
 ```
-IndividualID
+IndividualId
 FundName
 SubFundName
 FundGLAccount
@@ -154,12 +155,13 @@ Memo
 ContributionTypeName
 Amount
 StatedValue
-ContributionID
-ContributionBatchID
+ContributionId
+ContributionBatchId
 ContributionCreditCardType
 IsAnonymous
 Gateway
 ScheduledTransactionForeignKey
+FundId
 ```
 ##### Any Additional Fields will be Transaction Attributes
 
@@ -174,7 +176,7 @@ Note: The power of the five carets is that the Defined Type list created for an 
 
 #### 07 - ScheduledTransaction.csv
 
-##### For best performance, group scheduled transactions by ID.
+##### For best performance, group scheduled transactions by Id.
 
 Create or modify the existing defined values for `Credit Card Type` before running the import to match any `ScheduledTransactionCreditCardType` values in CSV.  
 
@@ -226,6 +228,7 @@ GroupTypeShowInNav               /* "YES" | "NO" [Optional] */
 GroupTypeParentId                /* String | Int [Optional] */
 GroupTypeSelfReference           /* "YES" | "NO" [Optional] */
 GroupTypeWeeklySchedule          /* "YES" | "NO" [Optional] */
+GroupTypeDescription             /* String [Optional] */
 ```
 #### 10 - Group.csv
 ```
