@@ -400,7 +400,8 @@ NOTE: If more than one email is provided for an individual, the most recently mo
 
 1. ActivityMinistry
 
-   This table contains the top-level F1 check-in and ministry group structure.  The entire structure will be imported under the parent group `Archived Groups.`  The ministry name is mapped as a GroupType and a holder group created for that level.  If a ministry or activity name starts with a Campus name or shortcode, a Campus group is created at the next level and subsequent groups stored below it.  The campus name or shortcode will be removed from the name. 
+   This table contains the top-level F1 check-in and ministry group structure.  The entire structure will be imported under the parent group `Archived Groups.`  The ministry name is mapped as a GroupType and a holder group created for that level.  If a ministry or activity name starts with a Campus name or shortcode, a Campus group is created at the next level and subsequent groups stored below it.  The campus name or shortcode will be removed from the name.  
+SPECIAL CASE (SERV:) - If the prefix "SERV:" is found at the beginning of Ministry_Name or Activity_Name, a group hierarchy from that Ministry or Activity down will be created as Serving Team groups rather than General groups. The prefix will be removed from the name of the groups as they are added. If using SERV: in conjunction with Campus behavior, SERV: prefix must come first, then campus.  
 
    - Ministry_Id
 
@@ -429,6 +430,7 @@ NOTE: If more than one email is provided for an individual, the most recently mo
 2. Activity_Group
 
    This table contains the mid-level F1 check-in and ministry group structure.  This structure will be imported underneath the existing activity-level groups.  
+SPECIAL CASE (SERV:) - If the prefix "SERV:" is found at the beginning of Activity_Super_Group or Activity_Group_Name, a group hierarchy from that Super Group or Activity Group down will be created as Serving Team groups rather than General groups. The prefix will be removed from the name of the groups as they are added.
 
    - Activity_Super_Group_Id
 
@@ -456,7 +458,7 @@ NOTE: If more than one email is provided for an individual, the most recently mo
 
    - RLC_Name
 
-     This field is used to create the lowest-level group and rooms, e.g. `Kids 2nd Grade Room A.`  If this name starts with a Campus name or shortcode, a campus-level Location is created to contain the subsequent building and room locations.
+     This field is used to create the lowest-level group and rooms, e.g. `Kids 2nd Grade Room A.`  If this name starts with a Campus name or shortcode, a campus-level Location is created to contain the subsequent building and room locations. Also, If this name starts with "SERV:" a group hierarchy starting with this group up will be created as Serving Team groups, creating this group as a Serving Team group as well. The prefix will be removed from the name of the groups as they are added. If using "SERV:" in conjunction with Campus behavior, SERV: prefix must come first, then campus.  
 
    - Building_Name
 
@@ -513,6 +515,7 @@ NOTE: If more than one email is provided for an individual, the most recently mo
 6. Groups
 
    This table contains all the small groups, people lists, and any other rosters created through F1.  The entire structure will be imported under the parent group `Archived Groups.`  If a group type name starts with a Campus name or shortcode, a Campus group is created at the next level.  The campus name or shortcode will be removed from the name. 
+SPECIAL CASE (SERV:) - If the prefix "SERV:" is found at the beginning of Group_Type_Name or Group_Name, all groups down from that point will be created as Serving Team groups rather than General groups. The prefix will be removed from the name of the groups as they are added. If using "SERV:" in conjunction with Campus behavior, SERV: prefix must come first, then campus.  
 
    - Group_Id
 
