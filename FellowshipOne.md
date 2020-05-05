@@ -98,6 +98,10 @@ Note: Rock entity types and columns are referenced with capital letters for easi
 
      This field is used as the Campus designation for multi-site churches. If multiple Campuses exist, the most common Campus designation for members of a household will be used as the Family.Campus. 
 
+   - Bar_Code
+
+     This field is used as the Checkin barcode of the individual. It will be stored as an AlternateId.
+
    - Status_Comment
 
      This field is mapped to Person.SystemNote.
