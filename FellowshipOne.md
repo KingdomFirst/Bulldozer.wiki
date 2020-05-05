@@ -145,7 +145,8 @@ Note: Rock entity types and columns are referenced with capital letters for easi
 
    - Communication_Type
 
-     This field will be used to create or update the Person.Email, Person.PhoneNumber, or social media person attributes (Twitter, Facebook, LinkedIn). NOTE: If more than one email is provided for an individual, the most recently modified one will be used as the Person.Email. All others will be added as Email type PersonSearchKeys.
+     This field will be used to create or update the Person.Email, Person.PhoneNumber, or social media person attributes (Twitter, Facebook, LinkedIn).  
+NOTE: If more than one email is provided for an individual, the most recently modified one will be used as the Person.Email. All others will be added as Email type PersonSearchKeys.
 
    - Communication_Value
 
@@ -242,6 +243,10 @@ Note: Rock entity types and columns are referenced with capital letters for easi
    - Fund_Name
 
      This field is mapped to a new or existing FinancialAccount.
+
+   - Fund_type
+
+     This field is used to set the account type of the FinancialAccount if one is created. A new DefinedValue will be added to the AccountType DefinedType and tied to the AccountTypeValueId field of the new FinancialAccount.
 
    - Sub_Fund_Name
 
