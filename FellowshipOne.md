@@ -100,7 +100,7 @@ Note: Rock entity types and columns are referenced with capital letters for easi
 
    - Bar_Code
 
-     This field is used as the Checkin barcode of the individual. It will be stored as an AlternateId.
+     This field is used as the Checkin barcode of the individual. It will be stored as an AlternateId on the Person record.
 
    - Status_Comment
 
