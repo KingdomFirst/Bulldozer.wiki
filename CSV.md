@@ -142,8 +142,8 @@ PledgeModifiedDate
 ```
 #### 06 - Contribution.csv
 ```
-IndividualId                        /* Integer [Required] - Must exist in Person ForeignId and ForeignKey fields */
-FundName                            /* String - This is an 'Account' in Rock */
+IndividualId                        /* Integer [Required]  */
+FundName                            /* String */
 SubFundName
 FundGLAccount
 SubFundGLAccount
@@ -152,7 +152,7 @@ SubFundIsActive
 ReceivedDate
 CheckNumber
 Memo
-ContributionTypeName               /* String - This is a Rock defined type Currency Type */
+ContributionTypeName               /* String */
 Amount
 StatedValue
 ContributionId
@@ -173,6 +173,10 @@ FundId
 6. If five carets are in the AttributeName (`^Projects^Project^V^123^456`), Attribute Category, Attribute Name,Attribute Type, Attribute Foreign Key, and Defined Type Foreign Key are used.
 
 Note: The power of the five carets is that the Defined Type list created for an attribute can be used by multiple Defined Value Attributes. This is helpful if there are attributes used as surveys which have the same options used multiple times.
+
+IndividualId must exist in Person ForeignId and ForeignKey fields.
+FundName is the name of an 'Account' in Rock.
+ContributionTypeName is a Rock defined type - Currency Type.
 
 #### 07 - ScheduledTransaction.csv
 
@@ -381,8 +385,8 @@ Note: The power of the five carets is that the Defined Type list created for an 
 
 #### 17 - GroupPolygon.csv
 ```
-GroupId                          /* String | Int [Requred] */
-GroupName                        /* String [Requred] */
+GroupId                          /* String | Int [Required] */
+GroupName                        /* String [Required] */
 GroupCreatedDate                 /* Date (mm/dd/yyyy) [Optional] */
 GroupType                        /* Guid | Int | String [Required] */
 GroupParentGroupId               /* String | Int [Optional] */
