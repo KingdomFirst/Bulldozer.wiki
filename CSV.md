@@ -142,8 +142,8 @@ PledgeModifiedDate
 ```
 #### 06 - Contribution.csv
 ```
-IndividualId
-FundName
+IndividualId                        /* Integer [Required] - Must exist in Person ForeignId and ForeignKey fields */
+FundName                            /* String - This is an 'Account' in Rock */
 SubFundName
 FundGLAccount
 SubFundGLAccount
@@ -152,7 +152,7 @@ SubFundIsActive
 ReceivedDate
 CheckNumber
 Memo
-ContributionTypeName
+ContributionTypeName               /* String - This is a Rock defined type Currency Type */
 Amount
 StatedValue
 ContributionId
