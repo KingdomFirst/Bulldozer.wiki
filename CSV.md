@@ -520,3 +520,43 @@ ConnectorId
 ```
 
 `ORDER BY [ConnectionType], [OpportunityName], [OpportunityForeignKey], [RequestForeignKey]`
+
+### Benevolence Requests
+
+#### 26 - BenevolenceRequest.csv
+```
+BenevolenceRequestText                 /* String [Required] */  
+BenevolenceRequestDate                 /* DateTime [Required] */  
+BenevolenceRequestId                   /* String [Optional] */  
+BenevolenceRequestFirstName            /* String [Required] */  
+BenevolenceRequestLastName             /* String [Required] */  
+BenevolenceRequestEmail                /* String [Optional] */  
+BenevolenceRequestCreatedById          /* String [Optional] */  
+BenevolenceRequestCreatedDate          /* DateTime [Optional] */  
+BenevolenceRequestRequestedById        /* String [Optional] */  
+BenevolenceRequestCaseWorkerId         /* String [Optional] */  
+BenevolenceRequestCellPhone            /* String [Optional] */  
+BenevolenceRequestHomePhone            /* String [Optional] */  
+BenevolenceRequestWorkPhone            /* String [Optional] */  
+BenevolenceRequestGovernmentId         /* String [Optional] */  
+BenevolenceRequestProvidedNextSteps    /* String [Optional] */  
+BenevolenceRequestStatus               /* String | Int [Required] */  
+BenevolenceRequestResultSummary        /* String [Optional] */  
+BenevolenceRequestAddress              /* String [Optional] */  
+BenevolenceRequestAddress2             /* String [Optional] */  
+BenevolenceRequestCity                 /* String [Optional] */  
+BenevolenceRequestState                /* String [Optional] */  
+BenevolenceRequestZip                  /* String [Optional] */  
+BenevolenceRequestCountry              /* String [Optional] */  
+```
+
+#### 26 - BenevolenceResult.csv
+```
+BenevolenceResultRequestId             /* String [Required] */  
+BenevolenceResultType                  /* String | Int [Required] */  
+BenevolenceResultId                    /* String [Optional] */  
+BenevolenceResultAmount                /* Decimal [Optional] */  
+BenevolenceResultSummary               /* String [Optional] */  
+BenevolenceResultCreatedById           /* String [Optional] */  
+BenevolenceResultCreatedDate           /* DateTime [Optional] */  
+```
