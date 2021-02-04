@@ -520,9 +520,9 @@ ConnectorId
 ```
 
 `ORDER BY [ConnectionType], [OpportunityName], [OpportunityForeignKey], [RequestForeignKey]`
-
+  
 ### Benevolence Requests
-
+  
 #### 26 - BenevolenceRequest.csv
 ```
 BenevolenceRequestText                 /* String [Required] */  
@@ -549,7 +549,9 @@ BenevolenceRequestState                /* String [Optional] */
 BenevolenceRequestZip                  /* String [Optional] */  
 BenevolenceRequestCountry              /* String [Optional] */  
 ```
-
+  
+Note: Benevolence Requests require either: A) BenevolenceRequestRequestedById; or B) BenevolenceRequestFirstName and BenevolenceRequestLastName. If BenevolenceRequestRequestedById is provided, the personal information from the respective person record will be used for all personal information fields (ame, email, address, etc.) regardless of data provided provided in those columns.
+  
 #### 26 - BenevolenceResult.csv
 ```
 BenevolenceResultRequestId             /* String [Required] */  
