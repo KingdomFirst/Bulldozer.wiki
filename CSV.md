@@ -265,7 +265,7 @@ GroupCapacity                    /* Int [Optional] */
 ##### Any Additional Fields will be Group Attributes
 
 1. If no caret is in the Attribute Name (`Topic`), just tries to match to an existing attribute by the name.If created, it's created as Text
-2. If only one caret is in the AttributeName (`Topic^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
+2. If only one caret is in the AttributeName (`Topic^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), VM (Defined Value with AllowMultiple [, separated values]), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
 3. If two carets are in the Attribute Name(`^Topic^Topic`), Attribute Category and AttributeName are used.
 4. If three carets are in the AttributeName (`^Topic^Topic^V`), Attribute Category, Attribute Name,and Attribute Type are used.
 5. If four carets are in the AttributeName (`^Topic^Topic^V^123`), Attribute Category, Attribute Name,Attribute Type, and Attribute Foreign Key are used.
