@@ -38,6 +38,8 @@ Anniversary
 GeneralNote
 MedicalNote
 SecurityNote
+PreviousPersonIds
+AlternateEmails
 ```
 ##### Person Note Alerts
 * If a Person Note begins with `[ALERT]` then the Rock Alert flag will be set.
@@ -47,7 +49,7 @@ SecurityNote
 1. If no caret is in the Attribute Name (`Baptism Pastor`), just tries to match to an existing attribute by the name. If created, it's created as Text
 2. If only one caret is in the AttributeName (`Baptism Pastor^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
 3. If two carets are in the Attribute Name(`^Membership^Baptism Pastor`), Attribute Category and AttributeName are used.
-4. If three carets are in the AttributeName (`^Membership^Baptism Pastor^V`), Attribute Category, Attribute Name,and Attribute Type are used.
+4. If three carets are in the AttributeName (`^Membership^Baptism Pastor^V`), Attribute Category, Attribute Name, and Attribute Type are used.
 5. If four carets are in the AttributeName (`^Membership^Baptism Pastor^V^123`), Attribute Category, Attribute Name,Attribute Type, and Attribute Foreign Key are used.
 6. If five carets are in the AttributeName (`^Membership^Baptism Pastor^V^123^456`), Attribute Category, Attribute Name,Attribute Type, Attribute Foreign Key, and Defined Type Foreign Key are used.
 
@@ -552,13 +554,34 @@ BenevolenceRequestCountry              /* String [Optional] */
   
 Note: Benevolence Requests require either: A) BenevolenceRequestRequestedById; or B) BenevolenceRequestFirstName and BenevolenceRequestLastName. If BenevolenceRequestRequestedById is provided, the personal information from the respective person record will be used for all personal information fields (name, email, address, etc.) regardless of data provided provided in those columns.
   
-#### 26 - BenevolenceResult.csv
+#### 27 - BenevolenceResult.csv
 ```
-BenevolenceResultRequestId             /* String [Required] */  
-BenevolenceResultType                  /* String | Int [Required] */  
-BenevolenceResultId                    /* String [Optional] */  
-BenevolenceResultAmount                /* Decimal [Optional] */  
-BenevolenceResultSummary               /* String [Optional] */  
-BenevolenceResultCreatedById           /* String [Optional] */  
-BenevolenceResultCreatedDate           /* DateTime [Optional] */  
+BenevolenceResultRequestId         /* String [Required] */  
+BenevolenceResultType              /* String | Int [Required] */  
+BenevolenceResultId                /* String [Optional] */  
+BenevolenceResultAmount            /* Decimal [Optional] */  
+BenevolenceResultSummary           /* String [Optional] */  
+BenevolenceResultCreatedById       /* String [Optional] */  
+BenevolenceResultCreatedDate       /* DateTime [Optional] */  
 ```
+
+#### 28 - PersonHistory.csv
+
+```
+HistoryId                          /* String | Int [Required] */    
+HistoryPersonId                    /* Int [Required] */
+HistoryCategory                    /* String [Required] */
+ChangedByPersonId                  /* String [Optional] */
+Verb                               /* String [Default="[Imported]"] [Optional] */
+Caption                            /* String [Optional] */
+ChangeType                         /* "Property" | "Record" [Default=Property] [Optional] */
+ValueName                          /* String [Required] */
+RelatedEntityType                  /* "Person" | "Group" | "Attribute" | "UserLogin" | "PersonSearchKey" [Optional] */
+RelatedEntityId                    /* Int [Optional] */
+NewValue                           /* String [Optional] */
+OldValue                           /* String [Optional] */
+HistoryDateTime                    /* DateTime [Required] */
+IsSensitive                        /* "TRUE" | "FALSE" | 1 | 0 [Default="FALSE"] [Optional] */
+```
+
+Note: ChangedByPersonId is the ForeignId of the person who created the note.
