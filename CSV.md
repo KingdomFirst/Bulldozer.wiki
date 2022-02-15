@@ -584,4 +584,4 @@ HistoryDateTime                    /* DateTime [Required] */
 IsSensitive                        /* "TRUE" | "FALSE" | 1 | 0 [Default="FALSE"] [Optional] */
 ```
 
-Note: ChangedByPersonId is the ForeignId of the person who created the note. HistoryCategory will either be matched to an existing child category of Rock's core history category named "Person" or a new child category will be created.
+Note: ChangedByPersonId is the ForeignId of the person who created the note. RelatedEntityId is the ForeignId of the previously imported entity of type matching RelatedEntityType. HistoryCategory will either be matched to an existing child category of Rock's core history category named "Person" or a new child category will be created.
