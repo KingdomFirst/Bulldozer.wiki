@@ -45,7 +45,7 @@ AlternateEmails
 * If a Person Note begins with `[ALERT]` then the Rock Alert flag will be set.
 
 ##### Any Additional Fields will be Person Attributes
-##### NOTE: While Bulldozer still supports processing Person Attributes through the Person import, for enhanced speed it is recommended to process Person Attributes through the Entity Attribute and Entity Attribute Value import files where possible.
+##### NOTE: While Bulldozer supports processing Person Attributes through the Person import, for enhanced speed it is recommended to process Person Attributes through the Entity Attribute and Entity Attribute Value import files where possible.
 
 1. If no caret is in the Attribute Name (`Baptism Pastor`), just tries to match to an existing attribute by the name. If created, it's created as Text
 2. If only one caret is in the AttributeName (`Baptism Pastor^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
