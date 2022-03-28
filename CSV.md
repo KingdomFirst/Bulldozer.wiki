@@ -44,8 +44,8 @@ AlternateEmails
 ##### Person Note Alerts
 * If a Person Note begins with `[ALERT]` then the Rock Alert flag will be set.
 
-##### [DEPRACATED] Any Additional Fields will be Person Attributes
-##### While Bulldozer still supports processing Person Attributes through the Person import, for enhanced speed it is recommended to process Person Attributes through the Entity Attribute import file instead.
+##### Any Additional Fields will be Person Attributes
+##### NOTE: While Bulldozer still supports processing Person Attributes through the Person import, for enhanced speed it is recommended to process Person Attributes through the Entity Attribute and Entity Attribute Value import files where possible.
 
 1. If no caret is in the Attribute Name (`Baptism Pastor`), just tries to match to an existing attribute by the name. If created, it's created as Text
 2. If only one caret is in the AttributeName (`Baptism Pastor^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
@@ -476,11 +476,13 @@ AttributeId                       /* String | Int [Optional] */
 AttributeRockKey                  /* String [Optional, defaults to AttributeName without whitespace]    Note: AttributeId will be added as FK/FID to attributes that match Entity and Attribute Key with null FK/FID */
 AttributeName                     /* String [Required] */
 AttributeCategoryName             /* String [Optional] */
-AttributeType                     /* "D" | "B" | "V" | "E" | "L" | "VL" | "" */
+AttributeType                     /* "D" | "B" | "V" | "VM" | "E" | "L" | "VL" | "U" | "H" | "SN" | "" */
 AttributeDefinedTypeId            /* String | Int [Optional] */
 AttributeEntityTypeQualifierName  /* String [Optional] */
 AttributeEntityTypeQualifierValue /* String | Int [Optional] */
 ```
+
+Note: Valid AttributeType values are D (Date), B (Boolean), V (Defined Value), VM (Defined Value with Allow Multiple), E (Encrypted Text), L (Value List), VL (Value List using Defined Type), U (URL Link), H (HTML), and SN (Social Security Number). If left blank, a standard Text type attribute will be created.
 
 `ORDER BY [AttributeEntityTypeName], [AttributeCategoryName], [AttributeRockKey]`
 
