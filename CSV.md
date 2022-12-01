@@ -553,9 +553,11 @@ BenevolenceRequestCity                 /* String [Optional] */
 BenevolenceRequestState                /* String [Optional] */  
 BenevolenceRequestZip                  /* String [Optional] */  
 BenevolenceRequestCountry              /* String [Optional] */  
+BenevolenceType                        /* String [Optional: Rock V13+ only] */
 ```
   
 Note: Benevolence Requests require either: A) BenevolenceRequestRequestedById; or B) BenevolenceRequestFirstName and BenevolenceRequestLastName. If BenevolenceRequestRequestedById is provided, the personal information from the respective person record will be used for all personal information fields (name, email, address, etc.) regardless of data provided provided in those columns.
+BenevolenceType was added to Rock V13+. If left blank, value will default to Rock's default BenevolenceType ("Benevolence").
   
 #### 27 - BenevolenceResult.csv
 ```
