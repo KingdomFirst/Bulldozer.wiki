@@ -1,4 +1,5 @@
 <ul>
+  <li>[[Home]]</li>
   <li>[[Binary Files]]</li>
   <li><details><summary>CSV</summary>
     <ul>
