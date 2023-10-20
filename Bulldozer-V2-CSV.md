@@ -1,0 +1,158 @@
+The following maps are the required fields for using CSV data files. In Bulldozer version 2.0, import behaviors and csv files have been significantly reworked in an attempt to support Slinghot generated csv files as well. In some cases there are more fields/options supported in the csv than a Slingshot generated csv file will produce. The intention is that these additional fields are optional and a Slingshot generated file should still be supported.
+
+Required fields are indicated by an asterisk (*) following the field name. The order of fields within the csv file does not matter unless specifically mentioned in the NOTES section below the respective csv section.
+
+Date and DateTime fields must be in a format recognized by C# as a valid representation of the same.
+
+### Person Info
+
+#### person.csv
+```
+Id*                  [String]
+FamilyId*            [String]
+FamilyName*          [String]
+FamilyRole*          [String: "Adult" or "Child"]
+FirstName            [String]
+NickName             [String]
+LastName             [String]
+MiddleName           [String]
+Salutation           [String]
+Suffix               [String]
+Email                [String]
+Gender               [String: "Male","Female", or "Unknown"]
+MaritalStatus        [String]
+Birthdate            [DateTime]
+AnniversaryDate      [DateTime] 
+RecordStatus         [String: "Active","Inactive", or "Pending"]
+InactiveReasonNote   [String]
+InactiveReason       [String]
+ConnectionStatus     [String]
+EmailPreference      [String: "EmailAllowed","NoMassEmails", or "DoNotEmail"]
+CreatedDateTime      [DateTime]
+ModifiedDateTime     [DateTime]
+CampusId             [String]
+CampusName           [String]
+Note                 [String]
+Grade                [String]
+GraduationYear       [Int]
+GiveIndividually     [Boolean: "True" or "False"]
+IsDeceased           [Boolean: "True" or "False"]
+IsEmailActive        [Boolean: "True" or "False"]
+PreviousPersonIds    [String]
+```
+##### NOTES:
+* **Salutation** and **Suffix** - Provide string representation of the respective field. String must be a perfect match to corresponding Defined Value in the respective Defined Type to be matched properly. If string does not match an existing defined value exactly, a new Defined Value will be created in the respective Defined Type and used.
+* **MaritalStatus** - Provide string representation of the desired marital status. String must be a perfect match to corresponding Defined Value in core Marital Status defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **ConnectionStatus** - Provide string representation of the desired connection status. String must be a perfect match to corresponding Defined Value in core Connection Status defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
+* **Grade** and **GraduationYear** - You can provide either a "GraduationYear" or "Grade" property. No need to provide both. If "GraduationYear" is provided, it will be directly set on the person record as provided. If "Grade" is provided, the string must match either the Description or Abbreviation attribute value for the respective School Grades defined value for the grade. Bulldozer uses the Value of the matched defined value as an offset along with he "Grade Transition Date" global attribute value in the target db to calculate the graduation year to be stored on the record.
+* **PreviousPersonIds** - You can provide a comma separated list of previous Ids a person record may have had. If a value is provided here, Bulldozer will include a search through PersonAlias records when trying to match a person if a match on the main Id field is unsuccessful. This field should only be used as necessary. It is primarily provided for importing data into a Rock db that may have already had data imported to it from the same source, and the source data person Id could have changed between the two runs (i.e. records merged in source system).
+* **PersonPhotoUrl** and **FamilyImageUrl** are currently supported by Slingshot export and Rock bulk import tool, but not yet supported in Bulldozer. If the fields exist in the import file, it will not cause problems but no photos will be imported.
+ 
+
+#### person-address.csv
+```
+PersonId*     [String]
+Street1*      [String]
+Street2       [String]
+City          [String]
+State         [String]
+PostalCode    [String]
+Country       [String: See Note below]
+Latitude      [String]
+Longitude     [String]
+IsMailing     [Boolean: "True" or "False"]
+AddressType*  [String: "Home","Work","Previous", or "Other"]
+AddressId     [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
+* While City, State, and PostalCode fields are not required globally by Bulldozer for import, Rock sets the requirements for these fields based on the country of the address in the Countries defined values. If a particular address is missing any of the required fields for its country, the address will be skipped.
+ 
+
+#### person-attribute.csv
+```
+AttributeId*                 [String]
+Key*                         [String]
+Name*                        [String]
+FieldType*                   [String: See Note below]
+Category                     [String]
+DefinedTypeId                [String]
+DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
+AttributeEntityType*         [String: "Person","Business","Family", or "Group"]
+GroupTypeId                  [String]
+```
+##### NOTES:
+* **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
+* **GroupTypeId** - Attributes for Groups are created at the GroupType level in Rock. If the AttributeEntityType in the csv is set to "Group", this field is required to identify the Group Type to add the attribute to. If the attribute needs added to multiple group types, your csv file should include a row for every group type needed.
+ 
+
+#### person-attributevalue.csv
+```
+PersonId*               [String]
+AttributeKey*           [String]
+AttributeValue*         [String]
+AttributeValueId        [String]
+```
+##### NOTES:
+* Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+ 
+
+#### person-phone.csv
+```
+PersonId*              [String]
+PhoneType*             [String]
+PhoneNumber*           [String]
+IsMessagingEnabled     [Boolean: "True" or "False"]
+IsUnlisted             [Boolean: "True" or "False"]
+PhoneId                [String]
+CountryCode            [Int]
+Extension              [String]
+```
+##### NOTES:
+* **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
+ 
+
+#### person-search-key.csv
+```
+PersonId*        [String]
+SearchValue*     [String]
+SearchType*      [String: "Email","AlternateId"]
+```
+
+#### personhistory.csv
+```
+HistoryId*            [String]
+HistoryPersonId*      [String]
+HistoryCategory*      [String]
+ChangedByPersonId     [String]
+Verb                  [String]
+Caption               [String]
+ChangeType            [String: "Property" or "Record"]
+ValueName             [String]
+RelatedEntityType     [String: "Person","Group","Attribute","UserLogin", or "PersonSearchKey"]
+RelatedEntityId       [String]
+NewValue              [String]
+OldValue              [String]
+HistoryDateTime       [DateTime]
+IsSensitive           [Boolean: "True" or "False"]
+```
+##### NOTES:
+* Bulldozer offers several fields to allow you to piece together history entries that will render as desired in the different areas of Rock. Due to this flexibility, special care should be taken on what to populate in the different fields to ensure the desired final result.
+* **HistoryCategory** - String will either be matched to an existing child category of Rock's core history category named "Person" or a new child category will be created.
+* **ChangedByPersonId** - The ForeignId of the person who created the note.
+* **RelatedEntityId** - The ForeignId of the previously imported entity of type matching RelatedEntityType.
+
+
+#### previouslastname.csv
+
+```
+PreviousLastNamePersonId*        [String]
+PreviousLastName*                [String]
+PreviousLastNameId               [String]
+```
+##### NOTES:
+* Order of columns in csv must match order of fields shown above.
