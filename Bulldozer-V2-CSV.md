@@ -95,6 +95,134 @@ Extension              [String]
 * **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
 
+### Group Info
+
+#### group.csv
+```
+Id*                  [String]
+Name*                [String]
+Description          [String]
+Order                [Int]
+ParentGroupId        [String]
+GroupTypeId*         [String]
+CampusId             [String]
+LocationId           [String]
+Capacity             [Int]
+MeetingDay           [String: "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday", or "Saturday"]
+MeetingTime          [String]
+IsPublic             [Boolean: "True" or "False"]
+IsActive             [Boolean: "True" or "False"]
+CreatedDate          [DateTime]
+```
+##### NOTES:
+* **MeetingTime** - Must be a string c# recognizes as a valid TimeSpan. Example: "18:30:00"
+ 
+
+#### group-address.csv
+```
+GroupId*      [String]
+Street1*      [String]
+Street2       [String]
+City          [String]
+State         [String]
+PostalCode    [String]
+Country       [String: See Note below]
+Latitude      [String]
+Longitude     [String]
+IsMailing     [Boolean: "True" or "False"]
+AddressType*  [String: "Home","Work","Previous", or "Other"]
+AddressId     [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
+* While City, State, and PostalCode fields are not required globally by Bulldozer for import, Rock sets the requirements for these fields based on the country of the address in the Countries defined values. If a particular address is missing any of the required fields for its country, the address will be skipped.
+ 
+
+#### group-attribute.csv
+```
+AttributeId*                 [String]
+Key*                         [String]
+Name*                        [String]
+FieldType*                   [String: See Note below]
+Category                     [String]
+DefinedTypeId                [String]
+DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
+GroupTypeId*                 [String]
+```
+##### NOTES:
+* **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
+* **GroupTypeId** - Attributes for Groups are created at the GroupType level in Rock. If the AttributeEntityType in the csv is set to "Group", this field is required to identify the Group Type to add the attribute to. If the attribute needs added to multiple group types, your csv file should include a row for every group type needed.
+ 
+
+#### group-attributevalue.csv
+```
+GroupId*                [String]
+AttributeKey*           [String]
+AttributeValue*         [String]
+AttributeValueId        [String]
+```
+##### NOTES:
+* Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+ 
+
+#### group-fundraising.csv
+```
+Id*                          [String]
+Name*                        [String]
+Description                  [String]
+Order                        [Int]
+ParentGroupId                [String]
+GroupTypeId*                 [String]
+CampusId                     [String]
+LocationId                   [String]
+Capacity                     [Int]
+MeetingDay                   [String: "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday", or "Saturday"]
+MeetingTime                  [String]
+IsPublic                     [Boolean: "True" or "False"]
+IsActive                     [Boolean: "True" or "False"]
+CreatedDate                  [DateTime]
+OpportunityName*             [String]
+AccountId*                   [String]
+IndividualFundraisingGoal    [Double]
+```
+##### NOTES:
+* **MeetingTime** - Must be a string c# recognizes as a valid TimeSpan. Example: "18:30:00"
+* **AccountId** - The AccountId of the imported financial account to connect the fund raising group to.
+ 
+
+#### groupmember.csv
+```
+PersonId*             [String]
+GroupId*              [String]
+Role*                 [String]
+GroupMemberId*        [String]
+GroupMemberStatus*    [String: "Inactive","Active", or "Pending"]
+CreatedDate           [DateTime]
+Note                  [String]
+```
+##### NOTES:
+* **Role** - Values provided will use or add roles to the GroupType of the Group identified by the GroupId.
+ 
+
+#### grouptype.csv
+```
+Id*                       [String]
+Description               [String]
+Name*                     [String]
+GroupTypePurpose          [String]
+InheritedGroupTypeGuid    [String]
+ParentGroupTypeId         [String]
+AllowWeeklySchedule       [Boolean: "True" or "False"]
+TakesAttendance           [Boolean: "True" or "False"]
+WeekendService            [Boolean: "True" or "False"]
+SelfReference             [Boolean: "True" or "False"]
+ShowInGroupList           [Boolean: "True" or "False"]
+ShowInNav                 [Boolean: "True" or "False"]
+CreatedDateTime           [DateTime]
+```
+
 
 ### Person Info
 
@@ -176,7 +304,6 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
 * **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
 * **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
-* **GroupTypeId** - Attributes for Groups are created at the GroupType level in Rock. If the AttributeEntityType in the csv is set to "Group", this field is required to identify the Group Type to add the attribute to. If the attribute needs added to multiple group types, your csv file should include a row for every group type needed.
  
 
 #### person-attributevalue.csv
