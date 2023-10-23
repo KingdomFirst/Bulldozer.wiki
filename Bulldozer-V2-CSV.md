@@ -41,7 +41,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [Boolean: "True" or "False"]
+AddressId     [String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -335,7 +335,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [Boolean: "True" or "False"]
+AddressId     [String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -508,7 +508,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [Boolean: "True" or "False"]
+AddressId     [String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -604,3 +604,63 @@ PreviousLastNameId*              [String]
 ##### NOTES:
 * All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
+
+### Other Data
+
+#### metrics.csv
+Used to import metrics and metric values.
+```
+MetricId*         [String]
+MetricName*       [String]
+MetricCategory    [String]
+PartitionCampus   [String]
+PartitionService  [DateTime]
+PartitionGroup    [String]
+MetricValue       [Decimal]
+MetricValueId     [String]
+MetricValueDate   [Date: "mm/dd/yyyy"]
+MetricValueNote   [String]
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **PartitionCampus** - Provide the Name, Shortcode, or CampusId from an imported campus to create a "Campus" partition on the imported metric and add a partition value to the metric value for the campus provided.
+* **PartitionService** - Provide a DateTime string to create a "Service" partition on the imported metric and add a partition value to the metric value for the matching metric scheduled for the date. If a matching schedule does not exist, one will be created.
+* **PartitionGroup** - Provide the GroupId from an existing imported group to create a "Group" partition on the imported metric and add a partition value to the metric value for the GroupId provided.
+ 
+
+#### relationship.csv
+Used to import relationship groups and group members.
+```
+GroupMemberId*           [String]
+GroupMemberGroupId*      [String]
+GroupMemberPersonId*     [String]
+GroupMemberCreatedDate   [DateTime]
+GroupMemberRole          [String]
+GroupMemberActive        [Boolean: "True" or "False"]
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **GroupMemberId** - The id of the relationship that will be used as the foreign key.
+* **GroupMemberGroupId** - This should be the imported PersonId of the person the relationship belongs to. In Rock, this is the person who owns the KnownRelationship group.
+* **GroupMemberPersonId** - This should be the imported PersonId of the person the relationship is targeting. In Rock, this is the person who does not own the KnownRelationship group.
+* **GroupMemberRole** - Set to the desired Group Role of the KnownRelationship group type to connect the GroupMemberPersonId person to within the relationship group.
+ 
+
+#### userlogin.csv
+Used to import logins.
+```
+UserLoginId*                   [String]
+UserLoginPersonId*             [String]
+UserLoginUserName*             [String]
+UserLoginPassword              [String]
+UserLoginDateCreated           [DateTime]
+UserLoginAuthenticationType    [String]
+UserLoginIsConfirmed           [Boolean: "True" or "False"]
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **UserLoginId** - The id of the login entry that will be used as the foreign key.
+* **UserLoginAuthenticationType** - The full class name of the Rock Authentication Type to use. Example: "Rock.Security.Authentication.ActiveDirectory"
