@@ -4,7 +4,7 @@ Required fields are indicated by an asterisk (*) following the field name. The o
 
 Date and DateTime fields must be in a format recognized by C# as a valid representation of the same.
 
-### Business Info
+### Business Data
 
 #### business.csv
 Used to import business records.
@@ -101,7 +101,63 @@ Extension              [String]
 * **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
 
-### Financial Info
+### Entity Data
+
+#### entityattribute.csv
+Used to import entity attributes.
+```
+AttributeEntityTypeName*          [String]
+AttributeId                       [String]
+AttributeRockKey                  [String]
+AttributeName*                    [String]
+AttributeCategoryName             [String]
+AttributeType                     [String: See Note below]
+AttributeDefinedTypeId            [String]
+AttributeEntityTypeQualifierName  [String]
+AttributeEntityTypeQualifierValue [String]
+```
+##### NOTES:
+* Best if import file data is ordered by AttributeEntityTypeName, then by AttributeCategoryName, then by AttributeRockKey.
+* **AttributeEntityTypeName** - The full class name of the EntityType to set for the attribute. Example: "Rock.Model.FinancialAccount".
+* **AttributeRockKey** - If left blank, value will default to the AttributeName without whitespace. AttributeId will be added as foreign key to attributes that match Entity and Attribute Key with null foreign key.
+* **AttributeType** - Valid AttributeType values are "D" (Date), "B" (Boolean), "V" (Defined Value), "VM" (Defined Value with Allow Multiple), "E" (Encrypted Text), "L" (Value List), "VL" (Value List using Defined Type), "U" (URL Link), "H" (HTML), and "SN" (Social Security Number). If left blank, a standard Text type attribute will be created.
+* **AttributeDefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+ 
+
+#### entity-attributevalue.csv
+Used to import attribute values for various entity records.
+```
+EntityTypeName*         [String]
+EntityId*               [String]
+AttributeKey*           [String]
+AttributeValue*         [String]
+AttributeValueId        [String]
+```
+##### NOTES:
+* Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+* **EntityTypeName** - The full class name of the EntityType to set for the attribute. Example: "Rock.Model.FinancialAccount".
+ 
+
+#### notes.csv
+Used to add notes to entity records.
+```
+NoteType*                [String]
+EntityTypeName*          [String]
+EntityForeignId*         [String]
+NoteCaption              [String]
+NoteText                 [String]
+NoteDate                 [DateTime]
+CreatedById              [String]
+IsAlert                  [Boolean: "True" or "False"]
+IsPrivate                [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **NoteType** - The name of the Note Type in Rock to use for this note. If a matching Note Type does not already exist, it will be created and used.
+* **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.Person"  
+* **CreatedById** - The ForeignId of the person record who created the note.
+ 
+
+### Financial Data
 
 #### account.csv
 Used to import financial accounts.
@@ -200,7 +256,48 @@ ModifiedDateTime          [DateTime]
 * **FundraisingGroupId** and **FundraisingGroupMemberId** - Rock's core Fundraising Group functionality allows for financial transactions to be connected with Fundraising Groups or specific members of a Fundraising Group. Only one field or the other is needed. Providing a FundRasingGroupMemberId value will always take precedence, and the transaction will be tied to the matching GroupMemberId. If only a FundraisingGroupId is provided (with no FundRasingGroupMemberId), Bulldozer will connect the transaction detail to the Fundraising Group rather than a specific GroupMember.
 
 
-### Group Info
+#### scheduledtransaction.csv
+Used to import repeating payment profiles.
+```
+ScheduledTransactionId*                [String]
+ScheduledTransactionPersonId*          [String]
+ScheduledTransactionCreatedDate        [DateTime]
+ScheduledTransactionStartDate*         [Date: mm/dd/yyyy]
+ScheduledTransactionEndDate            [Date: mm/dd/yyyy]
+ScheduledTransactionNextPaymentDate    [Date: mm/dd/yyyy]
+ScheduledTransactionActive             [Boolean: "True" or "False"]
+ScheduledTransactionFrequency*         [String]
+ScheduledTransactionNumberOfPayments   [String]
+ScheduledTransactionTransactionCode*   [String]
+ScheduledTransactionGatewaySchedule*   [String]
+ScheduledTransactionGateway*           [String]
+ScheduledTransactionAccount*           [String]
+ScheduledTransactionAmount*            [Decimal]
+ScheduledTransactionCurrencyType*      [String: "ACH" or "CreditCard"]
+ScheduledTransactionCreditCardType     [String]
+```
+#### NOTES:
+* For best performance, group scheduled transactions by Id.
+* **ScheduledTransactionCreditCardType** - Values must already exist in Rock. Unlike financial-transactiondetail.csv import, the scheduledtransaction import will not create any new credit card types.
+* **ScheduledTransactionGateway** - Name of financial gateway to use. If no gateway exists with a matching name, one will be created using the  Test Gateway Entity. This should be updated to the appropriate Gateway Entity (provider) post-migration.
+
+
+### Group Data
+
+#### attendance.csv
+Used to import attendance data for groups.
+```
+AttendanceId*      [String]
+PersonId*          [String]
+GroupId*           [String]
+LocationId         [String]
+ScheduleId         [String]
+StartDateTime*     [DateTime]
+EndDateTime        [DateTime]
+Note               [String]
+CampusId           [String]
+```
+ 
 
 #### group.csv
 Used to import groups.
@@ -336,7 +433,21 @@ CreatedDateTime           [DateTime]
 ```
 
 
-### Person Info
+#### namedlocation.csv
+```
+NamedLocationId*                [String]
+NamedLocationName*              [String]
+NamedLocationCreatedDate        [Date]
+NamedLocationType               [String: See not below]
+NamedLocationParent             [String]
+NamedLocationSoftRoomThreshold  [Int]
+NamedLocationFirmRoomThreshold  [Int]
+```
+##### NOTES:
+* **NamedLocationCreatedDate** - Date in "mm/dd/yyyy" format.
+* **NamedLocationType** - Guid of the Location Type defined value to use.
+
+### Person Data
 
 #### person.csv
 Used to import person records.
