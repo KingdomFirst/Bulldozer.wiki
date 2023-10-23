@@ -7,6 +7,7 @@ Date and DateTime fields must be in a format recognized by C# as a valid represe
 ### Business Info
 
 #### business.csv
+Used to import business records.
 ```
 Id*                  [String]
 Name*                [String]
@@ -27,6 +28,7 @@ IsEmailActive        [Boolean: "True" or "False"]
  
 
 #### business-address.csv
+Used to import addresses and locations for business records.
 ```
 BusinessId*   [String]
 Street1*      [String]
@@ -47,6 +49,7 @@ AddressId     [Boolean: "True" or "False"]
  
 
 #### business-attribute.csv
+Used to import attributes with EntityType of Business.
 ```
 AttributeId*                 [String]
 Key*                         [String]
@@ -63,6 +66,7 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
  
 
 #### business-attributevalue.csv
+Used to import attribute values for business records.
 ```
 BusinessId*             [String]
 AttributeKey*           [String]
@@ -74,6 +78,7 @@ AttributeValueId        [String]
  
 
 #### business-contact.csv
+Used to create Business/Business Contact relationships between person and business records.
 ```
 PersonId*             [String]
 BusinessId*           [String]
@@ -81,6 +86,7 @@ BusinessId*           [String]
  
 
 #### business-phone.csv
+Used to import phone numbers for business records.
 ```
 BusinessId*            [String]
 PhoneType*             [String]
@@ -95,9 +101,109 @@ Extension              [String]
 * **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
 
+### Financial Info
+
+#### account.csv
+Used to import financial accounts.
+```
+FinancialFundId*
+FinancialFundName*
+FinancialFundDescription*
+FinancialFundGLAccount*
+FinancialFundIsActive*
+FinancialFundStartDate*
+FinancialFundEndDate*
+FinancialFundOrder*
+FinancialFundParentId*
+FinancialFundPublicName*
+FinancialFundIsTaxDeductible*
+FinancialFundCampusName*
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+ 
+
+#### bankaccount.csv
+Used to import bank about information for person records.
+```
+FamilyId*          [String]
+RoutingNumber*     [Int]
+AccountNumber*     [String]
+IndividualId*      [String]
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **IndividualId** - Must match the PersonId of an imported person record.
+ 
+
+#### batch.csv
+Used to import financial batches.
+```
+BatchId*       [String]
+BatchName*     [String]
+BatchDate*     [DateTime]
+BatchAmount*   [Double]
+```
+##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+
+
+#### financial-transaction.csv
+Used to import financial transactions. Requires a valid financial-transactiondetais.csv import file to import transactions.
+```
+Id*                       [String]
+BatchId*                  [String]
+AuthorizedPersonId*       [String]
+TransactionDate*          [DateTime]
+TransactionType*          [String: "Contribution","EventRegistration", or "Receipt"]
+TransactionSource         [String]
+CurrencyType              [String]
+NonCashAssetType          [String]
+CreditCardType            [String]
+Summary                   [String]
+TransactionCode           [String]
+IsAnonymous               [Boolean: "True" or "False"]
+ScheduledTransactionId    [String]
+GatewayId                 [String]
+CreatedByPersonId         [String]
+CreatedDateTime           [DateTime]
+ModifiedByPersonId        [String]
+ModifiedDateTime          [DateTime]
+```
+##### NOTES:
+* **AuthorizedPersonId** - The PersonId of the imported person record the financial transaction should belong to.
+* **TransactionSource** - Provide string representation of the Value for the desired Transaction Source defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **CurrencyType** - Provide string representation of the Value for the desired Currency Type defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **NonCashAssetType** - Provide string representation of the Value for the desired Non-Cash Asset Types defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **CreditCardType** - Provide string representation of the Value for the desired Credit Card Type defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+
+
+#### financial-transactiondetail.csv
+Used to import financial transaction details. Requires a valid financial-transaction.csv import file to import transactions.
+```
+Id*                       [String]
+TransactionId*            [String]
+AccountId*                [String]
+Amount                    [Double]
+Summary                   [String]
+FundraisingGroupId        [String]
+FundraisingGroupMemberId  [String]
+CreatedByPersonId         [String]
+CreatedDateTime           [DateTime]
+ModifiedByPersonId        [String]
+ModifiedDateTime          [DateTime]
+```
+##### NOTES:
+* **FundraisingGroupId** and **FundraisingGroupMemberId** - Rock's core Fundraising Group functionality allows for financial transactions to be connected with Fundraising Groups or specific members of a Fundraising Group. Only one field or the other is needed. Providing a FundRasingGroupMemberId value will always take precedence, and the transaction will be tied to the matching GroupMemberId. If only a FundraisingGroupId is provided (with no FundRasingGroupMemberId), Bulldozer will connect the transaction detail to the Fundraising Group rather than a specific GroupMember.
+
+
 ### Group Info
 
 #### group.csv
+Used to import groups.
 ```
 Id*                  [String]
 Name*                [String]
@@ -119,6 +225,7 @@ CreatedDate          [DateTime]
  
 
 #### group-address.csv
+Used to import addresses and locations for groups.
 ```
 GroupId*      [String]
 Street1*      [String]
@@ -139,6 +246,7 @@ AddressId     [Boolean: "True" or "False"]
  
 
 #### group-attribute.csv
+Used to import attributes with EntityType of Group.
 ```
 AttributeId*                 [String]
 Key*                         [String]
@@ -157,6 +265,7 @@ GroupTypeId*                 [String]
  
 
 #### group-attributevalue.csv
+Used to import attribute values for groups.
 ```
 GroupId*                [String]
 AttributeKey*           [String]
@@ -168,6 +277,7 @@ AttributeValueId        [String]
  
 
 #### group-fundraising.csv
+Used to import groups to be configured as Fundraising groups.
 ```
 Id*                          [String]
 Name*                        [String]
@@ -193,6 +303,7 @@ IndividualFundraisingGoal    [Double]
  
 
 #### groupmember.csv
+Used to import group members.
 ```
 PersonId*             [String]
 GroupId*              [String]
@@ -207,6 +318,7 @@ Note                  [String]
  
 
 #### grouptype.csv
+Used to import group types.
 ```
 Id*                       [String]
 Description               [String]
@@ -227,6 +339,7 @@ CreatedDateTime           [DateTime]
 ### Person Info
 
 #### person.csv
+Used to import person records.
 ```
 Id*                  [String]
 FamilyId*            [String]
@@ -271,6 +384,7 @@ PreviousPersonIds    [String]
  
 
 #### person-address.csv
+Used to import addresses and locations for person records.
 ```
 PersonId*     [String]
 Street1*      [String]
@@ -291,6 +405,7 @@ AddressId     [Boolean: "True" or "False"]
  
 
 #### person-attribute.csv
+Used to import person attributes (EntityType = Person)
 ```
 AttributeId*                 [String]
 Key*                         [String]
@@ -307,6 +422,7 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
  
 
 #### person-attributevalue.csv
+Used to import attribute values for person records.
 ```
 PersonId*               [String]
 AttributeKey*           [String]
@@ -318,6 +434,7 @@ AttributeValueId        [String]
  
 
 #### person-phone.csv
+Used to import phone numbers for person records.
 ```
 PersonId*              [String]
 PhoneType*             [String]
@@ -334,6 +451,7 @@ Extension              [String]
  
 
 #### person-search-key.csv
+Used to import additional emails and/or alternate ids as person search keys for person records.
 ```
 PersonId*        [String]
 SearchValue*     [String]
@@ -341,6 +459,7 @@ SearchType*      [String: "Email","AlternateId"]
 ```
 
 #### personhistory.csv
+Used to import history for person records.
 ```
 HistoryId*            [String]
 HistoryPersonId*      [String]
@@ -365,11 +484,12 @@ IsSensitive           [Boolean: "True" or "False"]
 
 
 #### previouslastname.csv
-
+Used to import previous last names for person records.
 ```
 PreviousLastNamePersonId*        [String]
 PreviousLastName*                [String]
-PreviousLastNameId               [String]
+PreviousLastNameId*              [String]
 ```
 ##### NOTES:
+* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
