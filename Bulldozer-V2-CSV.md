@@ -4,6 +4,98 @@ Required fields are indicated by an asterisk (*) following the field name. The o
 
 Date and DateTime fields must be in a format recognized by C# as a valid representation of the same.
 
+### Business Info
+
+#### business.csv
+```
+Id*                  [String]
+Name*                [String]
+Email                [String]
+RecordStatus         [String: "Active","Inactive", or "Pending"]
+InactiveReasonNote   [String]
+InactiveReason       [String]
+EmailPreference      [String: "EmailAllowed","NoMassEmails", or "DoNotEmail"]
+CreatedDateTime      [DateTime]
+ModifiedDateTime     [DateTime]
+CampusId             [String]
+CampusName           [String]
+Note                 [String]
+IsEmailActive        [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
+ 
+
+#### business-address.csv
+```
+BusinessId*   [String]
+Street1*      [String]
+Street2       [String]
+City          [String]
+State         [String]
+PostalCode    [String]
+Country       [String: See Note below]
+Latitude      [String]
+Longitude     [String]
+IsMailing     [Boolean: "True" or "False"]
+AddressType*  [String: "Home","Work","Previous", or "Other"]
+AddressId     [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
+* While City, State, and PostalCode fields are not required globally by Bulldozer for import, Rock sets the requirements for these fields based on the country of the address in the Countries defined values. If a particular address is missing any of the required fields for its country, the address will be skipped.
+ 
+
+#### business-attribute.csv
+```
+AttributeId*                 [String]
+Key*                         [String]
+Name*                        [String]
+FieldType*                   [String: See Note below]
+Category                     [String]
+DefinedTypeId                [String]
+DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
+```
+##### NOTES:
+* **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
+ 
+
+#### business-attributevalue.csv
+```
+BusinessId*             [String]
+AttributeKey*           [String]
+AttributeValue*         [String]
+AttributeValueId        [String]
+```
+##### NOTES:
+* Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+ 
+
+#### business-contact.csv
+```
+PersonId*             [String]
+BusinessId*           [String]
+```
+ 
+
+#### business-phone.csv
+```
+BusinessId*            [String]
+PhoneType*             [String]
+PhoneNumber*           [String]
+IsMessagingEnabled     [Boolean: "True" or "False"]
+IsUnlisted             [Boolean: "True" or "False"]
+PhoneId                [String]
+CountryCode            [Int]
+Extension              [String]
+```
+##### NOTES:
+* **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
+
+
 ### Person Info
 
 #### person.csv
@@ -79,8 +171,6 @@ FieldType*                   [String: See Note below]
 Category                     [String]
 DefinedTypeId                [String]
 DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
-AttributeEntityType*         [String: "Person","Business","Family", or "Group"]
-GroupTypeId                  [String]
 ```
 ##### NOTES:
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
