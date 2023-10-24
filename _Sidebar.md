@@ -1,12 +1,13 @@
+<div id="user-content-toc">
 <ul>
   <li>[[Home]]</li>
   <li>[[Binary Files]]</li>
   <li><details><summary>CSV</summary>
-    <ul>
+    <ul class="no-style">
       <li><details><summary>[[Legacy|CSV-‐-Legacy]]</summary>
-        <ul>
+        <ul class="no-style">
           <li><details><summary>[[Person Info|CSV#Person-Info]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[01 - Individual.csv|CSV#01 - individualcsv]]</li>
               <li>[[02 - Family.csv|CSV#02 - familycsv]]</li>
               <li>[[22 - PhoneNumber.csv|CSV#22 - phonenumbercsv]]</li>
@@ -14,7 +15,7 @@
             </ul></details>
           </li>
           <li><details><summary>[[Contributions|CSV#Contributions]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[03 - Account.csv|CSV#03 - accountcsv]]</li>
               <li>[[04 - Batch.csv|CSV#04 - batchcsv]]</li>
               <li>[[05 - Pledge.csv|CSV#05 - pledgecsv]]</li>
@@ -23,7 +24,7 @@
             </ul></details>
           </li>
           <li><details><summary>[[Groups and Attendance|CSV#Groups and Attendance]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[08 - NamedLocation.csv file|CSV#08 - namedlocationcsv-file]]</li>
               <li>[[09 - GroupType.csv file|CSV#09 - grouptypecsv-file]]</li>
               <li>[[10 - Group.csv|CSV#10 - groupcsv]]</li>
@@ -33,7 +34,7 @@
             </ul></details>
           </li>
           <li><details><summary>[[Advanced Imports|CSV#Advanced Imports]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[13 - Metrics.csv|CSV#13 - metricscsv]]</li>
               <li>[[14 - UserLogin.csv|CSV#14 - userlogincsv]]</li>
               <li>[[17 - GroupPolygon.csv|CSV#17 - grouppolygoncsv]]</li>
@@ -47,13 +48,13 @@
             </ul></details>
           </li>
           <li><details><summary>[[Content Channels|CSV#Content Channels]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[15 - ContentChannel.csv|CSV#15 - contentchannelcsv]]</li>
               <li>[[16 - ContentChannelItem.csv|CSV#16 - contentchannelitemcsv]]</li>
             </ul></details>
           </li>
           <li><details><summary>[[Benevolence Requests|CSV#Benevolence Requests]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[26 - BenevolenceRequest.csv|CSV#26 - benevolencerequestcsv]]</li>
               <li>[[27 - BenevolenceResult.csv|CSV#27 - benevolenceresultcsv]]</li>
             </ul></details>
@@ -61,9 +62,9 @@
         </ul></details>
       </li>
       <li><details><summary>[[V2|Bulldozer-V2-CSV]]</summary>
-        <ul>
+        <ul class="no-style">
           <li><details><summary>[[Person Info|Bulldozer-V2-CSV#Person-Info]]</summary>
-            <ul>
+            <ul class="no-style">
               <li>[[person.csv|Bulldozer-V2-CSV#person-addresscsv]]</li>
               <li>[[person-address.csv|Bulldozer-V2-CSV#person-addresscsv]]</li>
               <li>[[person-attribute.csv|Bulldozer-V2-CSV#person-attributecsv]]</li>
@@ -81,7 +82,7 @@
 <li>
 <details>
 <summary>[[FellowshipOne]]</summary>
-<ul>
+<ul class="no-style">
 <li>[[Person Data|FellowshipOne#Person Data]]</li>
 <li>[[Financial Data|FellowshipOne#Financial Data]]</li>
 <li>[[Textual Data|FellowshipOne#Textual Data]]</li>
@@ -93,3 +94,4 @@
 <li>[[Starting a Fork]]</li>
 <li>[[The app.config File]]</li>
 </ul>
+</div>
