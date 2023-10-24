@@ -176,7 +176,7 @@ FinancialFundIsTaxDeductible*
 FinancialFundCampusName*
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
  
 
@@ -189,7 +189,7 @@ AccountNumber*     [String]
 IndividualId*      [String]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **IndividualId** - Must match the PersonId of an imported person record.
  
@@ -200,10 +200,10 @@ Used to import financial batches.
 BatchId*       [String]
 BatchName*     [String]
 BatchDate*     [DateTime]
-BatchAmount*   [Double]
+BatchAmount*   [Decimal]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 
 
@@ -243,7 +243,7 @@ Used to import financial transaction details. Requires a valid financial-transac
 Id*                       [String]
 TransactionId*            [String]
 AccountId*                [String]
-Amount                    [Double]
+Amount                    [Decimal]
 Summary                   [String]
 FundraisingGroupId        [String]
 FundraisingGroupMemberId  [String]
@@ -254,6 +254,30 @@ ModifiedDateTime          [DateTime]
 ```
 ##### NOTES:
 * **FundraisingGroupId** and **FundraisingGroupMemberId** - Rock's core Fundraising Group functionality allows for financial transactions to be connected with Fundraising Groups or specific members of a Fundraising Group. Only one field or the other is needed. Providing a FundRasingGroupMemberId value will always take precedence, and the transaction will be tied to the matching GroupMemberId. If only a FundraisingGroupId is provided (with no FundRasingGroupMemberId), Bulldozer will connect the transaction detail to the Fundraising Group rather than a specific GroupMember.
+
+
+#### pledge.csv
+```
+IndividualId*           [String]
+FundName*               [String]
+SubFundName             [String]
+FundGLAccount           [String]
+SubFundGLAccount        [String]
+FundIsActive            [String]
+SubFundIsActive         [String]
+PledgeFrequencyName     [String]
+TotalPledge*            [Decimal]
+StartDate               [Date: "mm/dd/yyyy"]
+EndDate                 [Date: "mm/dd/yyyy"]
+PledgeId                [String]
+PledgeCreatedDate       [DateTime]
+PledgeModifiedDate      [DateTime]
+```
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **IndividualId** - Must match the PersonId of an imported person record.
+* **FundName** - The name of the Financial Account for the pledge. If the account does not exist, one will be created.
+* **PledgeFrequencyName** - Must match the Value or Description of an existing Recurring Transaction Frequency defined value in Rock.
 
 
 #### scheduledtransaction.csv
@@ -392,7 +416,7 @@ IsActive                     [Boolean: "True" or "False"]
 CreatedDate                  [DateTime]
 OpportunityName*             [String]
 AccountId*                   [String]
-IndividualFundraisingGoal    [Double]
+IndividualFundraisingGoal    [Decimal]
 ```
 ##### NOTES:
 * **MeetingTime** - Must be a string c# recognizes as a valid TimeSpan. Example: "18:30:00"
@@ -602,10 +626,134 @@ PreviousLastName*                [String]
 PreviousLastNameId*              [String]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 
 ### Other Data
+
+#### connectionrequest.csv
+Used to import connection requests.
+```
+OpportunityForeignKey*    [String]
+OpportunityName*          [String]
+ConnectionType*           [String]
+OpportunityDescription    [String]
+OpportunityActive         [Boolean: "True" or "False" (Default)]
+OpportunityCreated        [DateTime]
+OpportunityModified       [DateTime]
+RequestForeignKey         [String]
+RequestPersonId*          [String]
+RequestConnectorId        [String]
+RequestCreated            [DateTime]
+RequestModified           [DateTime]
+RequestStatus*            [String]
+RequestState              [Int: See note below]
+Comments                  [String]
+RequestFollowUp           [DateTime]
+ActivityType              [String]
+ActivityNote              [String]
+ActivityDate              [DateTime]
+ActivityConnectorId       [String]
+```
+##### NOTES:
+* Best if import file data is ordered by ConnectionType, then by OpportunityName, then by OpportunityForeignKey, then by RequestForeignKey.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **OpportunityForeignKey** - The id of the Connection Opportunity the request is for. This value is used in the foreign key field of the connection opportunity for reference. If no matching connection opportunity is found, a new one will be created using the OpportunityName field as its Name.
+* **OpportunityName** - The name to use for new Connection Opportunity being created if no existing match found for OpportunityForeignKey value.
+* **RequestForeignKey** - The id of the connection request. This value is used in the foreign key field for matching reference.
+* **RequestPersonId** - The PersonId of an imported person record to set as the requester of the connection request.
+* **RequestConnectorId** - The PersonId of an imported person record to set as the connector of the connection request.
+* **RequestStatus** - The name of the connection status within the ConnectionType to set for the connection request. If no matching connection status found within the ConnectionType, a new one will be created and used.
+* **RequestState** - Valid state integer values are "0" (Active), "1" (Inactive), "2" (FutureFollowUp), and "3" (Connected).
+* **ActivityHandling** - The following activity fields can be used to create a connection request activity on the connection request. To add multiple activities to a single request, your .csv file will need a separate row for every activity.  
+    **ActivityType** - The name of the connection activity type. If no match is found, a new one will be created.  
+    **ActivityNote** - The text to populate the Note of the connection request activity.  
+    **ActivityDate** - The DateTime to set for the connection request activity.  
+    **ActivityConnectorId** - The PersonId of an imported person record to set as the connector of the connection request activity.  
+
+
+#### contentchannel.csv
+Used to import content channels.
+```
+ContentChannelName*              [String]
+ContentChannelTypeName*          [String]
+ContentChannelDescription        [String]
+ContentChannelId*                [String]
+ContentChannelRequiresApproval   [Boolean: "True" or "False" (Default)]
+ContentChannelParentId           [String]
+```
+##### NOTES:
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **ContentChannelTypeName** - The name of the content channel type for the content channel. If no existing content channel type matches, a new one will be created with this name and will be used.
+
+
+#### contentchannelitem.csv
+Used to import content channel items.
+```
+ContentChannelName*    [String]
+ItemTitle*             [String]
+ItemContent            [String]
+ItemStart              [String]
+ItemExpire             [String]
+ItemId                 [String]
+ItemParentId           [String]
+```
+##### NOTES:
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **ContentChannelName** - The name of the content channel for the content channel item. The name provided must match the name of an existing Content Channel in Rock.
+
+#### grouppolygon.csv
+Used to import geofenced geographic area locations.
+```
+GroupId*                         [String]
+GroupName*                       [String]
+GroupCreatedDate                 [Date: "mm/dd/yyyy"]
+GroupType*                       [String]
+GroupParentGroupId*              [String]
+GroupActive                      [Boolean: "True" or "False"]
+GroupOrder                       [Int]
+GroupCampus*                     [String]
+Latitude*                        [String]
+Longitude*                       [String]
+```
+##### NOTES:
+* Issues may arise with the geospatial processing depending on SQL Versions. If any exceptions are thrown, try installing `Microsoft System CLR Types for SQL Server 2012 (x64)` ( http://go.microsoft.com/fwlink/?LinkID=239644&clcid=0x409 ).
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **GroupType** - Provide the Id, Guid, Name, or imported GroupTypeId for the group.
+* **GroupCampus** - Provide the Name, Shortcode, or CampusId from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
+
+
+#### prayerrequest.csv
+Used to import prayer requests.
+```
+PrayerRequestCategory              [String]
+PrayerRequestText*                 [String]
+PrayerRequestDate*                 [DateTime]
+PrayerRequestId                    [String]
+PrayerRequestFirstName*            [String]
+PrayerRequestLastName              [String]
+PrayerRequestEmail                 [String]
+PrayerRequestExpireDate            [DateTime]
+PrayerRequestAllowComments         [Boolean: "True" (Default) or "False"]
+PrayerRequestIsPublic              [Boolean: "True" (Default) or "False"]
+PrayerRequestIsApproved            [Boolean: "True" (Default) or "False"]
+PrayerRequestApprovedDate          [DateTime]
+PrayerRequestApprovedById          [String]
+PrayerRequestCreatedById           [String]
+PrayerRequestRequestedById         [String]
+PrayerRequestAnswerText            [String]
+PrayerRequestCampus                [String]
+```
+##### NOTES:
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **PrayerRequestCategory** - The name of the Category for the prayer request. If matching an existing category, it must be a category with EntityType set to Prayer Request. If a matching category does not exist, a new one will be created.
+* **PrayerRequestCampus** - Provide the Name, Shortcode, or CampusId from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
+
 
 #### metrics.csv
 Used to import metrics and metric values.
@@ -622,7 +770,7 @@ MetricValueDate   [Date: "mm/dd/yyyy"]
 MetricValueNote   [String]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **PartitionCampus** - Provide the Name, Shortcode, or CampusId from an imported campus to create a "Campus" partition on the imported metric and add a partition value to the metric value for the campus provided.
 * **PartitionService** - Provide a DateTime string to create a "Service" partition on the imported metric and add a partition value to the metric value for the matching metric scheduled for the date. If a matching schedule does not exist, one will be created.
@@ -640,7 +788,7 @@ GroupMemberRole          [String]
 GroupMemberActive        [Boolean: "True" or "False"]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **GroupMemberId** - The id of the relationship that will be used as the foreign key.
 * **GroupMemberGroupId** - This should be the imported PersonId of the person the relationship belongs to. In Rock, this is the person who owns the KnownRelationship group.
@@ -660,7 +808,7 @@ UserLoginAuthenticationType    [String]
 UserLoginIsConfirmed           [Boolean: "True" or "False"]
 ```
 ##### NOTES:
-* All of the fields are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **UserLoginId** - The id of the login entry that will be used as the foreign key.
 * **UserLoginAuthenticationType** - The full class name of the Rock Authentication Type to use. Example: "Rock.Security.Authentication.ActiveDirectory"
