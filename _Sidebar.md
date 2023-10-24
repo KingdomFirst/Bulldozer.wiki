@@ -86,6 +86,7 @@
               <li>[[batch.csv|Bulldozer-V2-CSV#batchcsv]]</li>
               <li>[[financial-transaction.csv|Bulldozer-V2-CSV#financial-transactioncsv]]</li>
               <li>[[financial-transactiondetail.csv|Bulldozer-V2-CSV#financial-transactiondetailcsv]]</li>
+              <li>[[pledge.csv|Bulldozer-V2-CSV#pledgecsv]]</li>
               <li>[[scheduledtransaction.csv|Bulldozer-V2-CSV#scheduledtransactioncsv]]</li>
             </ul></details>
           </li>
@@ -116,6 +117,11 @@
           </li>
           <li><details><summary>[[Other Data|Bulldozer-V2-CSV#other-data]]</summary>
             <ul>
+              <li>[[connectionrequest.csv|Bulldozer-V2-CSV#connectionrequestcsv]]</li>
+              <li>[[contentchannel.csv|Bulldozer-V2-CSV#contentchannelcsv]]</li>
+              <li>[[contentchannelitem.csv|Bulldozer-V2-CSV#contentchannelitemcsv]]</li>
+              <li>[[grouppolygon.csv|Bulldozer-V2-CSV#grouppolygoncsv]]</li>
+              <li>[[prayerrequest.csv|Bulldozer-V2-CSV#prayerrequestcsv]]</li>
               <li>[[metrics.csv|Bulldozer-V2-CSV#metricscsv]]</li>
               <li>[[relationship.csv|Bulldozer-V2-CSV#relationshipcsv]]</li>
               <li>[[userlogin.csv|Bulldozer-V2-CSV#userlogincsv]]</li>
