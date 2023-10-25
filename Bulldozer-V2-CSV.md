@@ -322,8 +322,10 @@ Note               [String]
 CampusId           [String]
 ```
 #### NOTES:
+* **LocationId** - The location id of an imported location (matched from foreign key) to set on the attendance occurrence.
 * **StartDateTime** - The start DateTime for the attendance occurrence.
 * **EndDateTime** - The end DateTime for the attendance occurrence.
+* **CampusId** - The campus id of an imported campus (matched from foreign key) to set on the attendance record.
  
 
 #### group.csv
