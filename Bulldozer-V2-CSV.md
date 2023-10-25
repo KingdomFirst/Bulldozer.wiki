@@ -635,6 +635,58 @@ PreviousLastNameId*              [String]
 * Order of columns in csv must match order of fields shown above.
 
 ### Other Data
+  
+#### benevolenceequest.csv
+```
+BenevolenceRequestText*                [String]
+BenevolenceRequestDate*                [DateTime]  
+BenevolenceRequestId                   [String] 
+BenevolenceRequestFirstName*           [String]
+BenevolenceRequestLastName*            [String]
+BenevolenceRequestEmail                [String]
+BenevolenceRequestCreatedById          [String]
+BenevolenceRequestCreatedDate          [DateTime]
+BenevolenceRequestRequestedById        [String]
+BenevolenceRequestCaseWorkerId         [String]
+BenevolenceRequestCellPhone            [String]
+BenevolenceRequestHomePhone            [String]
+BenevolenceRequestWorkPhone            [String]
+BenevolenceRequestGovernmentId         [String]
+BenevolenceRequestProvidedNextSteps    [String]
+BenevolenceRequestStatus*              [String]
+BenevolenceRequestResultSummary        [String]
+BenevolenceRequestAddress              [String]
+BenevolenceRequestAddress2             [String]
+BenevolenceRequestCity                 [String]
+BenevolenceRequestState                [String]
+BenevolenceRequestZip                  [String]
+BenevolenceRequestCountry              [String]
+BenevolenceType                        [String]
+```
+##### NOTES:
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **BenevolenceRequestRequestedById** - The PersonId of an imported person record to set as the requester.
+* **BenevolenceRequestCaseWorkerId** - The PersonId of an imported person record to set as the case worker.
+* Benevolence Requests require either: A) **BenevolenceRequestRequestedById**; or B) **BenevolenceRequestFirstName** and **BenevolenceRequestLastName**. If **BenevolenceRequestRequestedById** is provided, the personal information from the respective person record will be used for all personal information fields (name, email, address, etc.) regardless of data provided provided in those columns.
+* **BenevolenceRequestStatus** - Provide string representation of the Value for the desired Benevolence Request Status defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+* **BenevolenceType** was added to Rock V13+. If left blank, value will default to Rock's default BenevolenceType ("Benevolence").
+
+  
+#### benevolenceresult.csv
+```
+BenevolenceResultRequestId*        [String]
+BenevolenceResultType*             [String]
+BenevolenceResultId                [String]
+BenevolenceResultAmount            [Decimal]
+BenevolenceResultSummary           [String]
+BenevolenceResultCreatedById       [String]
+BenevolenceResultCreatedDate       [DateTime]
+```
+##### NOTES:
+* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
+* Order of columns in csv must match order of fields shown above.
+* **BenevolenceResultType** - Provide string representation of the Value for the desired Benevolence Result Type defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 
 #### connectionrequest.csv
 Used to import connection requests.
