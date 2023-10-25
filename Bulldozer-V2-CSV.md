@@ -61,7 +61,7 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 ```
 ##### NOTES:
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
-* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute. If a matching defined type does not exist, a new one will be created. **All attribute and entity attribute imports use the same DefinedType lookup, so make sure any DefinedTypeId fields match across all import files for the same desired defined type to avoid duplicate types being created.**
 * **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
  
 
@@ -121,7 +121,7 @@ AttributeEntityTypeQualifierValue [String]
 * **AttributeEntityTypeName** - The full class name of the EntityType to set for the attribute. Example: "Rock.Model.FinancialAccount".
 * **AttributeRockKey** - If left blank, value will default to the AttributeName without whitespace. AttributeId will be added as foreign key to attributes that match Entity and Attribute Key with null foreign key.
 * **AttributeType** - Valid AttributeType values are "D" (Date), "B" (Boolean), "V" (Defined Value), "VM" (Defined Value with Allow Multiple), "E" (Encrypted Text), "L" (Value List), "VL" (Value List using Defined Type), "U" (URL Link), "H" (HTML), and "SN" (Social Security Number). If left blank, a standard Text type attribute will be created.
-* **AttributeDefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **AttributeDefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute. If a matching defined type does not exist, a new one will be created. **All attribute and entity attribute imports use the same DefinedType lookup, so make sure any DefinedTypeId fields match across all import files for the same desired defined type to avoid duplicate types being created.**
  
 
 #### entity-attributevalue.csv
@@ -385,7 +385,7 @@ GroupTypeId*                 [String]
 ```
 ##### NOTES:
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
-* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute. If a matching defined type does not exist, a new one will be created. **All attribute and entity attribute imports use the same DefinedType lookup, so make sure any DefinedTypeId fields match across all import files for the same desired defined type to avoid duplicate types being created.**
 * **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
 * **GroupTypeId** - Attributes for Groups are created at the GroupType level in Rock. If the AttributeEntityType in the csv is set to "Group", this field is required to identify the Group Type to add the attribute to. If the attribute needs added to multiple group types, your csv file should include a row for every group type needed.
  
@@ -557,7 +557,7 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 ```
 ##### NOTES:
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
-* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute.
+* **DefinedTypeId** - If a FieldType of defined value is being used, this field is required to identify the defined type to connect to the attribute. If a matching defined type does not exist, a new one will be created. **All attribute and entity attribute imports use the same DefinedType lookup, so make sure any DefinedTypeId fields match across all import files for the same desired defined type to avoid duplicate types being created.**
 * **DefinedTypeAllowMultiple** - If a FieldType of defined value is being used, this field can be provided to set the "Allow Multiple" property of the created attribute.
  
 
