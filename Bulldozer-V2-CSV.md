@@ -321,6 +321,9 @@ EndDateTime        [DateTime]
 Note               [String]
 CampusId           [String]
 ```
+#### NOTES:
+* **StartDateTime** - The start DateTime for the attendance occurrence.
+* **EndDateTime** - The end DateTime for the attendance occurrence.
  
 
 #### group.csv
