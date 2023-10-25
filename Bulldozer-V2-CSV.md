@@ -693,6 +693,15 @@ ContentChannelParentId           [String]
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **ContentChannelTypeName** - The name of the content channel type for the content channel. If no existing content channel type matches, a new one will be created with this name and will be used.
+* Additional columns can be added to the csv file to create Content Channel Attributes using the following rules:
+1. If no caret is in the Attribute Name (`Author`), just tries to match to an existing attribute by the name.If created, it's created as Text
+2. If only one caret is in the AttributeName (`Author^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
+3. If two carets are in the Attribute Name(`^Podcast^Author`), Attribute Category and AttributeName are used.
+4. If three carets are in the AttributeName (`^Podcast^Author^V`), Attribute Category, Attribute Name,and Attribute Type are used.
+5. If four carets are in the AttributeName (`^Podcast^Author^V^123`), Attribute Category, Attribute Name,Attribute Type, and Attribute Foreign Key are used.
+6. If five carets are in the AttributeName (`^Podcast^Author^V^123^456`), Attribute Category, Attribute Name,Attribute Type, Attribute Foreign Key, and Defined Type Foreign Key are used.
+
+Note: The power of the five carets is that the Defined Type list created for an attribute can be used by multiple Defined Value Attributes. This is helpful if there are attributes used as surveys which have the same options used multiple times.
 
 
 #### contentchannelitem.csv
@@ -710,6 +719,15 @@ ItemParentId           [String]
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **ContentChannelName** - The name of the content channel for the content channel item. The name provided must match the name of an existing Content Channel in Rock.
+* Additional columns can be added to the csv file to create Content Channel Attributes using the following rules:
+1. If no caret is in the Attribute Name (`Author`), just tries to match to an existing attribute by the name.If created, it's created as Text
+2. If only one caret is in the AttributeName (`Author^V`), the Attribute Name and AttributeType are used. Note: D (Date), B (Boolean), V (Defined Value), E (Encrypted Text), L (Value List [^ separated values]), VL (Value List using Defined Type [^ separated values]) are specific types, anything else will be Text.
+3. If two carets are in the Attribute Name(`^Podcast^Author`), Attribute Category and AttributeName are used.
+4. If three carets are in the AttributeName (`^Podcast^Author^V`), Attribute Category, Attribute Name,and Attribute Type are used.
+5. If four carets are in the AttributeName (`^Podcast^Author^V^123`), Attribute Category, Attribute Name,Attribute Type, and Attribute Foreign Key are used.
+6. If five carets are in the AttributeName (`^Podcast^Author^V^123^456`), Attribute Category, Attribute Name,Attribute Type, Attribute Foreign Key, and Defined Type Foreign Key are used.
+
+Note: The power of the five carets is that the Defined Type list created for an attribute can be used by multiple Defined Value Attributes. This is helpful if there are attributes used as surveys which have the same options used multiple times.
 
 #### grouppolygon.csv
 Used to import geofenced geographic area locations.
