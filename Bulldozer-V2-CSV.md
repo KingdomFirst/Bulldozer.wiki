@@ -689,6 +689,7 @@ ContentChannelRequiresApproval   [Boolean: "True" or "False" (Default)]
 ContentChannelParentId           [String]
 ```
 ##### NOTES:
+* This csv is loaded row by row, so care must be taken to order the data such that any parent channels are listed before any of their child channels.
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **ContentChannelTypeName** - The name of the content channel type for the content channel. If no existing content channel type matches, a new one will be created with this name and will be used.
