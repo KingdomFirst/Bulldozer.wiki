@@ -716,6 +716,7 @@ ItemId                 [String]
 ItemParentId           [String]
 ```
 ##### NOTES:
+* This csv is loaded row by row, so care must be taken to order the data such that any parent items are listed before any of their child items.
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **ContentChannelName** - The name of the content channel for the content channel item. The name provided must match the name of an existing Content Channel in Rock.
