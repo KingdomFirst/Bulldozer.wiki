@@ -1,3 +1,5 @@
+_For Bulldozer v1.13.7.1.20230329 and below._
+
 The following maps are the required fields for using CSV data files.  All of the fields are required in each of the documents (in their specific order).  If a column is not needed for import purposes, it must still be included in the CSV and the values should be left blank.  Any map that supports on-the-fly attributes will note that where available.
 
 Date fields are in yyyy-MM-dd format.
