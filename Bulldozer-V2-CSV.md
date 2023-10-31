@@ -1,8 +1,14 @@
 The following maps are the required fields for using CSV data files. In Bulldozer version 2.0, import behaviors and csv files have been significantly reworked in an attempt to support Slinghot generated csv files as well. In some cases there are more fields/options supported in the csv than a Slingshot generated csv file will produce. The intention is that these additional fields are optional and a Slingshot generated file should still be supported.
 
-Required fields are indicated by an asterisk (*) following the field name. The order of fields within the csv file does not matter unless specifically mentioned in the NOTES section below the respective csv section.
+Fields that require values are indicated by an asterisk (*) following the field name. The order of fields within the csv file does not matter unless specifically mentioned in the NOTES section below the respective csv section.
 
 Date and DateTime fields must be in a format recognized by C# as a valid representation of the same.
+
+##### Identifier Ideology  
+It is important that identifier field values are consistent between import files to properly connect different types of data during import. Most identifier fields can be provided as a string or integer value. This "id" will be used in conjunction with a Bulldozer run specific prefix (set on the Bulldozer configuration screen before running) to set foreign key values for all imported data. Bulldozer uses these foreign keys to match records in most cases.  
+  
+##### Work In Progress
+Version 2 is a major rewrite and rebuild of most of Bulldozer, but not all. Do to the size of the effort, there are still some areas that use the legacy import functionality. We hope to update the rest at some point. Some of these legacy areas still use legacy naming conventions as well, so it may not be obvious which fields fields align with identifier fields in related import files. We have tried to provide as much information as possible to clarify what is needed in the notes for these files.
 
 ### Business Data
 
