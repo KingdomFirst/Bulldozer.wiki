@@ -9,7 +9,7 @@ Date and DateTime fields must be in a format recognized by C# as a valid represe
 #### business.csv
 Used to import business records.
 ```
-Id*                  [String]
+Id*                  [Int or String]
 Name*                [String]
 Email                [String]
 RecordStatus         [String: "Active","Inactive", or "Pending"]
@@ -18,7 +18,7 @@ InactiveReason       [String]
 EmailPreference      [String: "EmailAllowed","NoMassEmails", or "DoNotEmail"]
 CreatedDateTime      [DateTime]
 ModifiedDateTime     [DateTime]
-CampusId             [String]
+CampusId             [Int or String]
 CampusName           [String]
 Note                 [String]
 IsEmailActive        [Boolean: "True" or "False"]
@@ -30,7 +30,7 @@ IsEmailActive        [Boolean: "True" or "False"]
 #### business-address.csv
 Used to import addresses and locations for business records.
 ```
-BusinessId*   [String]
+BusinessId*   [Int or String]
 Street1*      [String]
 Street2       [String]
 City          [String]
@@ -41,7 +41,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [String]
+AddressId     [Int or String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -51,12 +51,11 @@ AddressId     [String]
 #### business-attribute.csv
 Used to import attributes with EntityType of Business.
 ```
-AttributeId*                 [String]
 Key*                         [String]
 Name*                        [String]
 FieldType*                   [String: See Note below]
 Category                     [String]
-DefinedTypeId                [String]
+DefinedTypeId                [Int or String]
 DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 ```
 ##### NOTES:
@@ -68,10 +67,10 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 #### business-attributevalue.csv
 Used to import attribute values for business records.
 ```
-BusinessId*             [String]
+BusinessId*             [Int or String]
 AttributeKey*           [String]
 AttributeValue*         [String]
-AttributeValueId        [String]
+AttributeValueId        [Int or String]
 ```
 ##### NOTES:
 * Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
@@ -80,7 +79,7 @@ AttributeValueId        [String]
 #### business-contact.csv
 Used to create Business/Business Contact relationships between person and business records.
 ```
-PersonId*             [String]
+PersonId*             [Int or String]
 BusinessId*           [String]
 ```
  
@@ -88,12 +87,12 @@ BusinessId*           [String]
 #### business-phone.csv
 Used to import phone numbers for business records.
 ```
-BusinessId*            [String]
+BusinessId*            [Int or String]
 PhoneType*             [String]
 PhoneNumber*           [String]
 IsMessagingEnabled     [Boolean: "True" or "False"]
 IsUnlisted             [Boolean: "True" or "False"]
-PhoneId                [String]
+PhoneId                [Int or String]
 CountryCode            [Int]
 Extension              [String]
 ```
@@ -107,12 +106,11 @@ Extension              [String]
 Used to import entity attributes.
 ```
 AttributeEntityTypeName*          [String]
-AttributeId                       [String]
 AttributeRockKey                  [String]
 AttributeName*                    [String]
 AttributeCategoryName             [String]
 AttributeType                     [String: See Note below]
-AttributeDefinedTypeId            [String]
+AttributeDefinedTypeId            [Int or String]
 AttributeEntityTypeQualifierName  [String]
 AttributeEntityTypeQualifierValue [String]
 ```
@@ -128,13 +126,14 @@ AttributeEntityTypeQualifierValue [String]
 Used to import attribute values for various entity records.
 ```
 EntityTypeName*         [String]
-EntityId*               [String]
+EntityId*               [Int or String]
 AttributeKey*           [String]
 AttributeValue*         [String]
-AttributeValueId        [String]
+AttributeValueId        [Int or String]
 ```
 ##### NOTES:
 * Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+* **EntityId** - Must match a valid imported record of the entity type provided in **EntityTypeName**.
 * **EntityTypeName** - The full class name of the EntityType to set for the attribute. Example: "Rock.Model.FinancialAccount".
  
 
@@ -143,15 +142,16 @@ Used to add notes to entity records.
 ```
 NoteType*                [String]
 EntityTypeName*          [String]
-EntityForeignId*         [String]
+EntityForeignId*         [Int or String]
 NoteCaption              [String]
 NoteText                 [String]
 NoteDate                 [DateTime]
-CreatedById              [String]
+CreatedById              [Int or String]
 IsAlert                  [Boolean: "True" or "False"]
 IsPrivate                [Boolean: "True" or "False"]
 ```
 ##### NOTES:
+* **EntityId** - Must match a valid imported record of the entity type provided in **EntityTypeName**.
 * **NoteType** - The name of the Note Type in Rock to use for this note. If a matching Note Type does not already exist, it will be created and used.
 * **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.Person"  
 * **CreatedById** - The ForeignId of the person record who created the note.
@@ -162,31 +162,31 @@ IsPrivate                [Boolean: "True" or "False"]
 #### account.csv
 Used to import financial accounts.
 ```
-FinancialFundId*
-FinancialFundName*
-FinancialFundDescription*
-FinancialFundGLAccount*
-FinancialFundIsActive*
-FinancialFundStartDate*
-FinancialFundEndDate*
-FinancialFundOrder*
-FinancialFundParentId*
-FinancialFundPublicName*
-FinancialFundIsTaxDeductible*
-FinancialFundCampusName*
+FinancialFundId*                 [Int or String]
+FinancialFundName*               [String]
+FinancialFundDescription         [String]
+FinancialFundGLAccount           [String]
+FinancialFundIsActive            [Boolean: "True" or "False"]
+FinancialFundStartDate           [DateTime]
+FinancialFundEndDate             [DateTime]
+FinancialFundOrder               [Int]
+FinancialFundParentId            [Int or String]
+FinancialFundPublicName          [String]
+FinancialFundIsTaxDeductible     [Boolean: "True" or "False"]
+FinancialFundCampusName          [String]
 ```
 ##### NOTES:
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
- 
+* **FinancialFundCampusName** - Provide the Name or Shortcode from an imported campus. If no campus match is found (including the case of a value not being provided), Bulldozer will search for any campus Names or Shotcodes found within the **FinancialFundName**. If still no campus match is found a new one will be created with the Name set to this value.
 
 #### bankaccount.csv
 Used to import bank about information for person records.
 ```
-FamilyId*          [String]
+FamilyId*          [Int or String]
 RoutingNumber*     [Int]
 AccountNumber*     [String]
-IndividualId*      [String]
+IndividualId*      [Int or String]
 ```
 ##### NOTES:
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
@@ -197,7 +197,7 @@ IndividualId*      [String]
 #### batch.csv
 Used to import financial batches.
 ```
-BatchId*       [String]
+BatchId*       [Int or String]
 BatchName*     [String]
 BatchDate*     [DateTime]
 BatchAmount*   [Decimal]
@@ -210,9 +210,9 @@ BatchAmount*   [Decimal]
 #### financial-transaction.csv
 Used to import financial transactions. Requires a valid financial-transactiondetais.csv import file to import transactions.
 ```
-Id*                       [String]
-BatchId*                  [String]
-AuthorizedPersonId*       [String]
+Id*                       [Int or String]
+BatchId*                  [Int or String]
+AuthorizedPersonId*       [Int or String]
 TransactionDate*          [DateTime]
 TransactionType*          [String: "Contribution","EventRegistration", or "Receipt"]
 TransactionSource         [String]
@@ -222,11 +222,11 @@ CreditCardType            [String]
 Summary                   [String]
 TransactionCode           [String]
 IsAnonymous               [Boolean: "True" or "False"]
-ScheduledTransactionId    [String]
-GatewayId                 [String]
-CreatedByPersonId         [String]
+ScheduledTransactionId    [Int or String]
+GatewayId                 [Int or String]
+CreatedByPersonId         [Int or String]
 CreatedDateTime           [DateTime]
-ModifiedByPersonId        [String]
+ModifiedByPersonId        [Int or String]
 ModifiedDateTime          [DateTime]
 ```
 ##### NOTES:
@@ -240,25 +240,25 @@ ModifiedDateTime          [DateTime]
 #### financial-transactiondetail.csv
 Used to import financial transaction details. Requires a valid financial-transaction.csv import file to import transactions.
 ```
-Id*                       [String]
+Id*                       [Int or String]
 TransactionId*            [String]
-AccountId*                [String]
+AccountId*                [Int or String]
 Amount                    [Decimal]
 Summary                   [String]
-FundraisingGroupId        [String]
-FundraisingGroupMemberId  [String]
-CreatedByPersonId         [String]
+FundraisingGroupId        [Int or String]
+FundraisingGroupMemberId  [Int or String]
+CreatedByPersonId         [Int or String]
 CreatedDateTime           [DateTime]
-ModifiedByPersonId        [String]
+ModifiedByPersonId        [Int or String]
 ModifiedDateTime          [DateTime]
 ```
 ##### NOTES:
-* **FundraisingGroupId** and **FundraisingGroupMemberId** - Rock's core Fundraising Group functionality allows for financial transactions to be connected with Fundraising Groups or specific members of a Fundraising Group. Only one field or the other is needed. Providing a FundRasingGroupMemberId value will always take precedence, and the transaction will be tied to the matching GroupMemberId. If only a FundraisingGroupId is provided (with no FundRasingGroupMemberId), Bulldozer will connect the transaction detail to the Fundraising Group rather than a specific GroupMember.
+* **FundraisingGroupId** and **FundraisingGroupMemberId** - Rock's core Fundraising Group functionality allows for financial transactions to be connected with Fundraising Groups or specific members of a Fundraising Group. Only one field or the other is needed. Providing a FundRaisingGroupMemberId value will always take precedence, and the transaction will be tied to the matching GroupMemberId. If only a FundraisingGroupId is provided (with no FundRaisingGroupMemberId), Bulldozer will connect the transaction detail to the Fundraising Group rather than a specific GroupMember.
 
 
 #### pledge.csv
 ```
-IndividualId*           [String]
+IndividualId*           [Int or String]
 FundName*               [String]
 SubFundName             [String]
 FundGLAccount           [String]
@@ -269,7 +269,7 @@ PledgeFrequencyName     [String]
 TotalPledge*            [Decimal]
 StartDate               [Date: "mm/dd/yyyy"]
 EndDate                 [Date: "mm/dd/yyyy"]
-PledgeId                [String]
+PledgeId                [Int or String]
 PledgeCreatedDate       [DateTime]
 PledgeModifiedDate      [DateTime]
 ```
@@ -283,8 +283,8 @@ PledgeModifiedDate      [DateTime]
 #### scheduledtransaction.csv
 Used to import repeating payment profiles.
 ```
-ScheduledTransactionId*                [String]
-ScheduledTransactionPersonId*          [String]
+ScheduledTransactionId*                [Int or String]
+ScheduledTransactionPersonId*          [Int or String]
 ScheduledTransactionCreatedDate        [DateTime]
 ScheduledTransactionStartDate*         [Date: mm/dd/yyyy]
 ScheduledTransactionEndDate            [Date: mm/dd/yyyy]
@@ -295,7 +295,7 @@ ScheduledTransactionNumberOfPayments   [String]
 ScheduledTransactionTransactionCode*   [String]
 ScheduledTransactionGatewaySchedule*   [String]
 ScheduledTransactionGateway*           [String]
-ScheduledTransactionAccount*           [String]
+ScheduledTransactionAccount*           [Int or String]
 ScheduledTransactionAmount*            [Decimal]
 ScheduledTransactionCurrencyType*      [String: "ACH" or "CreditCard"]
 ScheduledTransactionCreditCardType     [String]
@@ -311,15 +311,15 @@ ScheduledTransactionCreditCardType     [String]
 #### attendance.csv
 Used to import attendance data for groups.
 ```
-AttendanceId*      [String]
-PersonId*          [String]
-GroupId*           [String]
-LocationId         [String]
-ScheduleId         [String]
+AttendanceId*      [Int or String]
+PersonId*          [Int or String]
+GroupId*           [Int or String]
+LocationId         [Int or String]
+ScheduleId         [Int or String]
 StartDateTime*     [DateTime]
 EndDateTime        [DateTime]
 Note               [String]
-CampusId           [String]
+CampusId           [Int or String]
 ```
 #### NOTES:
 * **LocationId** - The location id of an imported location (matched from foreign key) to set on the attendance occurrence.
@@ -331,14 +331,14 @@ CampusId           [String]
 #### group.csv
 Used to import groups.
 ```
-Id*                  [String]
+Id*                  [Int or String]
 Name*                [String]
 Description          [String]
 Order                [Int]
-ParentGroupId        [String]
-GroupTypeId*         [String]
-CampusId             [String]
-LocationId           [String]
+ParentGroupId        [Int or String]
+GroupTypeId*         [Int or String]
+CampusId             [Int or String]
+LocationId           [Int or String]
 Capacity             [Int]
 MeetingDay           [String: "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday", or "Saturday"]
 MeetingTime          [String]
@@ -353,7 +353,7 @@ CreatedDate          [DateTime]
 #### group-address.csv
 Used to import addresses and locations for groups.
 ```
-GroupId*      [String]
+GroupId*      [Int or String]
 Street1*      [String]
 Street2       [String]
 City          [String]
@@ -364,7 +364,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [String]
+AddressId     [Int or String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -374,14 +374,13 @@ AddressId     [String]
 #### group-attribute.csv
 Used to import attributes with EntityType of Group.
 ```
-AttributeId*                 [String]
 Key*                         [String]
 Name*                        [String]
 FieldType*                   [String: See Note below]
 Category                     [String]
 DefinedTypeId                [String]
 DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
-GroupTypeId*                 [String]
+GroupTypeId*                 [Int or String]
 ```
 ##### NOTES:
 * **FieldType** - The full class name of the FieldType for the attribute. Example: "Rock.Field.Types.TextFieldType". Some common FieldTypes are: Rock.Field.Types.DateFieldType, Rock.Field.Types.DefinedValueFieldType, Rock.Field.Types.BooleanFieldType, and Rock.Field.Types.TextFieldType.
@@ -393,10 +392,10 @@ GroupTypeId*                 [String]
 #### group-attributevalue.csv
 Used to import attribute values for groups.
 ```
-GroupId*                [String]
+GroupId*                [Int or String]
 AttributeKey*           [String]
 AttributeValue*         [String]
-AttributeValueId        [String]
+AttributeValueId        [Int or String]
 ```
 ##### NOTES:
 * Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
@@ -405,14 +404,14 @@ AttributeValueId        [String]
 #### group-fundraising.csv
 Used to import groups to be configured as Fundraising groups.
 ```
-Id*                          [String]
+Id*                          [Int or String]
 Name*                        [String]
 Description                  [String]
 Order                        [Int]
-ParentGroupId                [String]
-GroupTypeId*                 [String]
-CampusId                     [String]
-LocationId                   [String]
+ParentGroupId                [Int or String]
+GroupTypeId*                 [Int or String]
+CampusId                     [Int or String]
+LocationId                   [Int or String]
 Capacity                     [Int]
 MeetingDay                   [String: "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday", or "Saturday"]
 MeetingTime                  [String]
@@ -420,21 +419,21 @@ IsPublic                     [Boolean: "True" or "False"]
 IsActive                     [Boolean: "True" or "False"]
 CreatedDate                  [DateTime]
 OpportunityName*             [String]
-AccountId*                   [String]
+AccountId*                   [Int or String]
 IndividualFundraisingGoal    [Decimal]
 ```
 ##### NOTES:
 * **MeetingTime** - Must be a string c# recognizes as a valid TimeSpan. Example: "18:30:00"
-* **AccountId** - The AccountId of the imported financial account to connect the fund raising group to.
+* **AccountId** - The AccountId of the imported financial account to connect with the fundraising group.
  
 
 #### groupmember.csv
 Used to import group members.
 ```
-PersonId*             [String]
-GroupId*              [String]
+PersonId*             [Int or String]
+GroupId*              [Int or String]
 Role*                 [String]
-GroupMemberId*        [String]
+GroupMemberId*        [Int or String]
 GroupMemberStatus*    [String: "Inactive","Active", or "Pending"]
 CreatedDate           [DateTime]
 Note                  [String]
@@ -446,12 +445,12 @@ Note                  [String]
 #### grouptype.csv
 Used to import group types.
 ```
-Id*                       [String]
+Id*                       [Int or String]
 Description               [String]
 Name*                     [String]
 GroupTypePurpose          [String]
 InheritedGroupTypeGuid    [String]
-ParentGroupTypeId         [String]
+ParentGroupTypeId         [Int or String]
 AllowWeeklySchedule       [Boolean: "True" or "False"]
 TakesAttendance           [Boolean: "True" or "False"]
 WeekendService            [Boolean: "True" or "False"]
@@ -464,7 +463,7 @@ CreatedDateTime           [DateTime]
 
 #### namedlocation.csv
 ```
-NamedLocationId*                [String]
+NamedLocationId*                [Int or String]
 NamedLocationName*              [String]
 NamedLocationCreatedDate        [Date]
 NamedLocationType               [String: See not below]
@@ -481,8 +480,8 @@ NamedLocationFirmRoomThreshold  [Int]
 #### person.csv
 Used to import person records.
 ```
-Id*                  [String]
-FamilyId*            [String]
+Id*                  [Int or String]
+FamilyId*            [Int or String]
 FamilyName*          [String]
 FamilyRole*          [String: "Adult" or "Child"]
 FirstName            [String]
@@ -503,7 +502,7 @@ ConnectionStatus     [String]
 EmailPreference      [String: "EmailAllowed","NoMassEmails", or "DoNotEmail"]
 CreatedDateTime      [DateTime]
 ModifiedDateTime     [DateTime]
-CampusId             [String]
+CampusId             [Int or String]
 CampusName           [String]
 Note                 [String]
 Grade                [String]
@@ -518,7 +517,7 @@ PreviousPersonIds    [String]
 * **MaritalStatus** - Provide string representation of the desired marital status. String must be a perfect match to corresponding Defined Value in core Marital Status defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **ConnectionStatus** - Provide string representation of the desired connection status. String must be a perfect match to corresponding Defined Value in core Connection Status defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
-* **Grade** and **GraduationYear** - You can provide either a "GraduationYear" or "Grade" property. No need to provide both. If "GraduationYear" is provided, it will be directly set on the person record as provided. If "Grade" is provided, the string must match either the Description or Abbreviation attribute value for the respective School Grades defined value for the grade. Bulldozer uses the Value of the matched defined value as an offset along with he "Grade Transition Date" global attribute value in the target db to calculate the graduation year to be stored on the record.
+* **Grade** and **GraduationYear** - You can provide either a "GraduationYear" or "Grade" property. No need to provide both. If "GraduationYear" is provided, it will be directly set the GraduationYear on the person record with the value. If "Grade" is provided, the string must match either the Description or Abbreviation attribute value for the respective School Grades defined value for the grade. Bulldozer uses the Value of the matched defined value as an offset along with the "Grade Transition Date" global attribute value in the target db to calculate the GraduationYear to be stored on the record.
 * **PreviousPersonIds** - You can provide a comma separated list of previous Ids a person record may have had. If a value is provided here, Bulldozer will include a search through PersonAlias records when trying to match a person if a match on the main Id field is unsuccessful. This field should only be used as necessary. It is primarily provided for importing data into a Rock db that may have already had data imported to it from the same source, and the source data person Id could have changed between the two runs (i.e. records merged in source system).
 * **PersonPhotoUrl** and **FamilyImageUrl** are currently supported by Slingshot export and Rock bulk import tool, but not yet supported in Bulldozer. If the fields exist in the import file, it will not cause problems but no photos will be imported.
  
@@ -526,7 +525,7 @@ PreviousPersonIds    [String]
 #### person-address.csv
 Used to import addresses and locations for person records.
 ```
-PersonId*     [String]
+PersonId*     [Int or String]
 Street1*      [String]
 Street2       [String]
 City          [String]
@@ -537,7 +536,7 @@ Latitude      [String]
 Longitude     [String]
 IsMailing     [Boolean: "True" or "False"]
 AddressType*  [String: "Home","Work","Previous", or "Other"]
-AddressId     [String]
+AddressId     [Int or String]
 ```
 ##### NOTES:
 * **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
@@ -547,12 +546,11 @@ AddressId     [String]
 #### person-attribute.csv
 Used to import person attributes (EntityType = Person)
 ```
-AttributeId*                 [String]
 Key*                         [String]
 Name*                        [String]
 FieldType*                   [String: See Note below]
 Category                     [String]
-DefinedTypeId                [String]
+DefinedTypeId                [Int or String]
 DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 ```
 ##### NOTES:
@@ -564,7 +562,7 @@ DefinedTypeAllowMultiple     [Boolean: "True" or "False"]
 #### person-attributevalue.csv
 Used to import attribute values for person records.
 ```
-PersonId*               [String]
+PersonId*               [Int or String]
 AttributeKey*           [String]
 AttributeValue*         [String]
 AttributeValueId        [String]
@@ -576,12 +574,12 @@ AttributeValueId        [String]
 #### person-phone.csv
 Used to import phone numbers for person records.
 ```
-PersonId*              [String]
+PersonId*              [Int or String]
 PhoneType*             [String]
 PhoneNumber*           [String]
 IsMessagingEnabled     [Boolean: "True" or "False"]
 IsUnlisted             [Boolean: "True" or "False"]
-PhoneId                [String]
+PhoneId                [Int or String]
 CountryCode            [Int]
 Extension              [String]
 ```
@@ -593,7 +591,7 @@ Extension              [String]
 #### person-search-key.csv
 Used to import additional emails and/or alternate ids as person search keys for person records.
 ```
-PersonId*        [String]
+PersonId*        [Int or String]
 SearchValue*     [String]
 SearchType*      [String: "Email","AlternateId"]
 ```
@@ -601,8 +599,8 @@ SearchType*      [String: "Email","AlternateId"]
 #### personhistory.csv
 Used to import history for person records.
 ```
-HistoryId*            [String]
-HistoryPersonId*      [String]
+HistoryId*            [Int or String]
+HistoryPersonId*      [Int or String]
 HistoryCategory*      [String]
 ChangedByPersonId     [String]
 Verb                  [String]
@@ -626,9 +624,9 @@ IsSensitive           [Boolean: "True" or "False"]
 #### previouslastname.csv
 Used to import previous last names for person records.
 ```
-PreviousLastNamePersonId*        [String]
+PreviousLastNamePersonId*        [Int or String]
 PreviousLastName*                [String]
-PreviousLastNameId*              [String]
+PreviousLastNameId*              [Int or String]
 ```
 ##### NOTES:
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
@@ -640,11 +638,11 @@ PreviousLastNameId*              [String]
 ```
 BenevolenceRequestText*                [String]
 BenevolenceRequestDate*                [DateTime]  
-BenevolenceRequestId                   [String] 
+BenevolenceRequestId                   [Int or String]
 BenevolenceRequestFirstName*           [String]
 BenevolenceRequestLastName*            [String]
 BenevolenceRequestEmail                [String]
-BenevolenceRequestCreatedById          [String]
+BenevolenceRequestCreatedById          [Int or String]
 BenevolenceRequestCreatedDate          [DateTime]
 BenevolenceRequestRequestedById        [String]
 BenevolenceRequestCaseWorkerId         [String]
@@ -675,12 +673,12 @@ BenevolenceType                        [String]
   
 #### benevolenceresult.csv
 ```
-BenevolenceResultRequestId*        [String]
+BenevolenceResultRequestId*        [Int or String]
 BenevolenceResultType*             [String]
-BenevolenceResultId                [String]
+BenevolenceResultId                [Int or String]
 BenevolenceResultAmount            [Decimal]
 BenevolenceResultSummary           [String]
-BenevolenceResultCreatedById       [String]
+BenevolenceResultCreatedById       [Int or String]
 BenevolenceResultCreatedDate       [DateTime]
 ```
 ##### NOTES:
@@ -691,16 +689,16 @@ BenevolenceResultCreatedDate       [DateTime]
 #### connectionrequest.csv
 Used to import connection requests.
 ```
-OpportunityForeignKey*    [String]
+OpportunityForeignKey*    [Int or String]
 OpportunityName*          [String]
 ConnectionType*           [String]
 OpportunityDescription    [String]
 OpportunityActive         [Boolean: "True" or "False" (Default)]
 OpportunityCreated        [DateTime]
 OpportunityModified       [DateTime]
-RequestForeignKey         [String]
-RequestPersonId*          [String]
-RequestConnectorId        [String]
+RequestForeignKey         [Int or String]
+RequestPersonId*          [Int or String]
+RequestConnectorId        [Int or String]
 RequestCreated            [DateTime]
 RequestModified           [DateTime]
 RequestStatus*            [String]
@@ -710,7 +708,7 @@ RequestFollowUp           [DateTime]
 ActivityType              [String]
 ActivityNote              [String]
 ActivityDate              [DateTime]
-ActivityConnectorId       [String]
+ActivityConnectorId       [Int or String]
 ```
 ##### NOTES:
 * Best if import file data is ordered by ConnectionType, then by OpportunityName, then by OpportunityForeignKey, then by RequestForeignKey.
@@ -736,9 +734,9 @@ Used to import content channels.
 ContentChannelName*              [String]
 ContentChannelTypeName*          [String]
 ContentChannelDescription        [String]
-ContentChannelId*                [String]
+ContentChannelId*                [Int or String]
 ContentChannelRequiresApproval   [Boolean: "True" or "False" (Default)]
-ContentChannelParentId           [String]
+ContentChannelParentId           [Int or String]
 ```
 ##### NOTES:
 * This csv is loaded row by row, so care must be taken to order the data such that any parent channels are listed before any of their child channels.
@@ -764,8 +762,8 @@ ItemTitle*             [String]
 ItemContent            [String]
 ItemStart              [String]
 ItemExpire             [String]
-ItemId                 [String]
-ItemParentId           [String]
+ItemId                 [Int or String]
+ItemParentId           [Int or String]
 ```
 ##### NOTES:
 * This csv is loaded row by row, so care must be taken to order the data such that any parent items are listed before any of their child items.
@@ -785,11 +783,11 @@ Note: The power of the five carets is that the Defined Type list created for an 
 #### grouppolygon.csv
 Used to import geofenced geographic area locations.
 ```
-GroupId*                         [String]
+GroupId*                         [Int or String]
 GroupName*                       [String]
 GroupCreatedDate                 [Date: "mm/dd/yyyy"]
-GroupType*                       [String]
-GroupParentGroupId*              [String]
+GroupType*                       [Int or String]
+GroupParentGroupId*              [Int or String]
 GroupActive                      [Boolean: "True" or "False"]
 GroupOrder                       [Int]
 GroupCampus*                     [String]
@@ -800,7 +798,7 @@ Longitude*                       [String]
 * Issues may arise with the geospatial processing depending on SQL Versions. If any exceptions are thrown, try installing `Microsoft System CLR Types for SQL Server 2012 (x64)` ( http://go.microsoft.com/fwlink/?LinkID=239644&clcid=0x409 ).
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
-* **GroupType** - Provide the Id, Guid, Name, or imported GroupTypeId for the group.
+* **GroupType** - Provide the Id, Guid, Name, or imported GroupTypeId for the group type.
 * **GroupCampus** - Provide the Name, Shortcode, or CampusId from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
 
 
@@ -810,7 +808,7 @@ Used to import prayer requests.
 PrayerRequestCategory              [String]
 PrayerRequestText*                 [String]
 PrayerRequestDate*                 [DateTime]
-PrayerRequestId                    [String]
+PrayerRequestId                    [Int or String]
 PrayerRequestFirstName*            [String]
 PrayerRequestLastName              [String]
 PrayerRequestEmail                 [String]
@@ -829,20 +827,20 @@ PrayerRequestCampus                [String]
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **PrayerRequestCategory** - The name of the Category for the prayer request. If matching an existing category, it must be a category with EntityType set to Prayer Request. If a matching category does not exist, a new one will be created.
-* **PrayerRequestCampus** - Provide the Name, Shortcode, or CampusId from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
+* **PrayerRequestCampus** - Provide the Name or Shortcode from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
 
 
 #### metrics.csv
 Used to import metrics and metric values.
 ```
-MetricId*         [String]
+MetricId*         [Int or String]
 MetricName*       [String]
 MetricCategory    [String]
-PartitionCampus   [String]
+PartitionCampus   [Int or String]
 PartitionService  [DateTime]
-PartitionGroup    [String]
+PartitionGroup    [Int or String]
 MetricValue       [Decimal]
-MetricValueId     [String]
+MetricValueId     [Int or String]
 MetricValueDate   [Date: "mm/dd/yyyy"]
 MetricValueNote   [String]
 ```
@@ -857,9 +855,9 @@ MetricValueNote   [String]
 #### relationship.csv
 Used to import relationship groups and group members.
 ```
-GroupMemberId*           [String]
-GroupMemberGroupId*      [String]
-GroupMemberPersonId*     [String]
+GroupMemberId*           [Int or String]
+GroupMemberGroupId*      [Int or String]
+GroupMemberPersonId*     [Int or String]
 GroupMemberCreatedDate   [DateTime]
 GroupMemberRole          [String]
 GroupMemberActive        [Boolean: "True" or "False"]
@@ -876,8 +874,8 @@ GroupMemberActive        [Boolean: "True" or "False"]
 #### userlogin.csv
 Used to import logins.
 ```
-UserLoginId*                   [String]
-UserLoginPersonId*             [String]
+UserLoginId*                   [Int or String]
+UserLoginPersonId*             [Int or String]
 UserLoginUserName*             [String]
 UserLoginPassword              [String]
 UserLoginDateCreated           [DateTime]
