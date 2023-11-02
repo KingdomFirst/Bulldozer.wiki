@@ -8,7 +8,7 @@ Date and DateTime fields must be in a format recognized by C# as a valid represe
 It is important that identifier field values are consistent between import files to properly connect different types of data during import. Most identifier fields can be provided as a string or integer value. This "id" will be used in conjunction with a Bulldozer run specific prefix (set on the Bulldozer configuration screen before running) to set foreign key values for all imported data. Bulldozer uses these foreign keys to match records in most cases.  
   
 ##### Work In Progress
-Version 2 is a major rewrite and rebuild of most of Bulldozer, but not all. Do to the size of the effort, there are still some areas that use the legacy import functionality. We hope to update the rest at some point. Some of these legacy areas still use legacy naming conventions as well, so it may not be obvious which fields fields align with identifier fields in related import files. We have tried to provide as much information as possible to clarify what is needed in the notes for these files.
+Version 2 is a major rewrite and rebuild of most of Bulldozer, but not all. Due to the size of the effort, there are still some areas that use the legacy import functionality. We hope to update the rest at some point. Some of these legacy areas still use legacy naming conventions as well, so it may not be obvious which fields fields align with identifier fields in related import files. We have tried to provide as much information as possible to clarify what is needed in the notes for these files.
 
 ### Business Data
 
