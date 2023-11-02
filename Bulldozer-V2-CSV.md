@@ -296,7 +296,7 @@ ScheduledTransactionStartDate*         [Date: mm/dd/yyyy]
 ScheduledTransactionEndDate            [Date: mm/dd/yyyy]
 ScheduledTransactionNextPaymentDate    [Date: mm/dd/yyyy]
 ScheduledTransactionActive             [Boolean: "True" or "False"]
-ScheduledTransactionFrequency*         [String]
+ScheduledTransactionFrequency*         [Int or String]
 ScheduledTransactionNumberOfPayments   [String]
 ScheduledTransactionTransactionCode*   [String]
 ScheduledTransactionGatewaySchedule*   [String]
@@ -308,8 +308,9 @@ ScheduledTransactionCreditCardType     [String]
 ```
 #### NOTES:
 * For best performance, group scheduled transactions by Id.
-* **ScheduledTransactionCreditCardType** - Values must already exist in Rock. Unlike financial-transactiondetail.csv import, the scheduledtransaction import will not create any new credit card types.
+* **ScheduledTransactionFrequency** - The integer or string value that matches an existing Recurring Transaction Frequency defined value's Id (when Int is provided) or Value (when string is provided).
 * **ScheduledTransactionGateway** - Name of financial gateway to use. If no gateway exists with a matching name, one will be created using the  Test Gateway Entity. This should be updated to the appropriate Gateway Entity (provider) post-migration.
+* **ScheduledTransactionCreditCardType** - Values must already exist in Rock. Unlike financial-transactiondetail.csv import, the scheduledtransaction import will not create any new credit card types.
 
 
 ### Group Data
