@@ -157,10 +157,10 @@ IsAlert                  [Boolean: "True" or "False"]
 IsPrivate                [Boolean: "True" or "False"]
 ```
 ##### NOTES:
-* **EntityId** - Must match a valid imported record of the entity type provided in **EntityTypeName**.
 * **NoteType** - The name of the Note Type in Rock to use for this note. If a matching Note Type does not already exist, it will be created and used.
 * **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.Person"  
-* **CreatedById** - The ForeignId of the person record who created the note.
+* **EntityForeignId** - Must match a valid imported record of the entity type provided in **EntityTypeName**  
+* **CreatedById** - The ForeignId of the person record who created the note
  
 
 ### Financial Data
