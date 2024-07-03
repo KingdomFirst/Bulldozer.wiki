@@ -81,8 +81,8 @@
           </li>
           <li><details><summary>[[Financial Data|Bulldozer-V2-CSV#financial-data]]</summary>
             <ul>
-              <li>[[account.csv|Bulldozer-V2-CSV#accountcsv]]</li>
               <li>[[bankaccount.csv|Bulldozer-V2-CSV#bankaccountcsv]]</li>
+              <li>[[financial-account.csv|Bulldozer-V2-CSV#financial-accountcsv]]</li>
               <li>[[financial-batch.csv|Bulldozer-V2-CSV#financial-batchcsv]]</li>
               <li>[[financial-transaction.csv|Bulldozer-V2-CSV#financial-transactioncsv]]</li>
               <li>[[financial-transactiondetail.csv|Bulldozer-V2-CSV#financial-transactiondetailcsv]]</li>
