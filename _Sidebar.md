@@ -120,7 +120,7 @@
               <li>[[benevolencerequest.csv|Bulldozer-V2-CSV#benevolenceequestcsv]]</li>
               <li>[[benevolenceresult.csv|Bulldozer-V2-CSV#benevolenceresultcsv]]</li>
               <li>[[communication.csv|Bulldozer-V2-CSV#communicationcsv]]</li>
-              <li>[[communicationrecipient.csv|Bulldozer-V2-CSV#communicationrecipientcsv]]</li>
+              <li>[[communication-recipient.csv|Bulldozer-V2-CSV#communication-recipientcsv]]</li>
               <li>[[connectionrequest.csv|Bulldozer-V2-CSV#connectionrequestcsv]]</li>
               <li>[[contentchannel.csv|Bulldozer-V2-CSV#contentchannelcsv]]</li>
               <li>[[contentchannelitem.csv|Bulldozer-V2-CSV#contentchannelitemcsv]]</li>
