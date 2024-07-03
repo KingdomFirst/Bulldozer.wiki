@@ -30,6 +30,8 @@ Note                 [String]
 IsEmailActive        [Boolean: "True" or "False"]
 ```
 ##### NOTES:
+* **RecordStatus** - If left blank or invalid value provided, value will default to "Active".
+* **EmailPreference** - If left blank or invalid value provided, value will default to "EmailAllowed".
 * **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
  
 
@@ -200,17 +202,26 @@ IndividualId*      [Int or String]
 * **IndividualId** - Must match the PersonId of an imported person record.
  
 
-#### batch.csv
+#### financial-batch.csv
 Used to import financial batches.
 ```
-BatchId*       [Int or String]
-BatchName*     [String]
-BatchDate*     [DateTime]
-BatchAmount*   [Decimal]
+Id*                   [Int or String]
+Name*                 [String]
+CampusId              [Int or String]
+CampusName            [String]
+StartDate*            [DateTime]
+EndDate               [DateTime]
+Status                [String: "Pending", "Open", or "Closed"]
+ControlAmount*        [Decimal]
+CreatedByPersonId     [Int or String]
+CreatedDateTime       [DateTime]
+ModifiedByPersonId    [Int or String]
+ModifiedDateTime      [DateTime]
 ```
 ##### NOTES:
-* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
-* Order of columns in csv must match order of fields shown above.
+* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
+* **EndDate** - If left blank, value will default to StartDate value.
+* **Status** - If left blank or invalid value provided, value will default to "Closed".
 
 
 #### financial-transaction.csv
@@ -220,7 +231,7 @@ Id*                       [Int or String]
 BatchId*                  [Int or String]
 AuthorizedPersonId*       [Int or String]
 TransactionDate*          [DateTime]
-TransactionType*          [String: "Contribution","EventRegistration", or "Receipt"]
+TransactionType           [String: "Contribution","EventRegistration", or "Receipt"]
 TransactionSource         [String]
 CurrencyType              [String]
 NonCashAssetType          [String]
@@ -237,6 +248,7 @@ ModifiedDateTime          [DateTime]
 ```
 ##### NOTES:
 * **AuthorizedPersonId** - The PersonId of the imported person record the financial transaction should belong to.
+* **TransactionType** - If left blank or invalid value provided, value will default to "Contribution".
 * **TransactionSource** - Provide string representation of the Value for the desired Transaction Source defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **CurrencyType** - Provide string representation of the Value for the desired Currency Type defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **NonCashAssetType** - Provide string representation of the Value for the desired Non-Cash Asset Types defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
@@ -441,12 +453,13 @@ PersonId*             [Int or String]
 GroupId*              [Int or String]
 Role*                 [String]
 GroupMemberId*        [Int or String]
-GroupMemberStatus*    [String: "Inactive","Active", or "Pending"]
+GroupMemberStatus*    [String: "Inactive", "Active", or "Pending"]
 CreatedDate           [DateTime]
 Note                  [String]
 ```
 ##### NOTES:
 * **Role** - Values provided will use or add roles to the GroupType of the Group identified by the GroupId.
+* **GroupMemberStatus** - If invalid value provided, value will default to "Active".
  
 
 #### grouptype.csv
@@ -464,8 +477,15 @@ WeekendService            [Boolean: "True" or "False"]
 SelfReference             [Boolean: "True" or "False"]
 ShowInGroupList           [Boolean: "True" or "False"]
 ShowInNav                 [Boolean: "True" or "False"]
+LocationSelectionMode     [String: "None", "Address", "Named", "Point", "Polygon", "GroupMember", or "All"]
+LocationTypes             [String]
+AllowMultipleLocations    [Boolean: "True" or "False"]
+IsSchedulingEnabled       [Boolean: "True" or "False"]
+EnableLocationSchedules   [Boolean: "True" or "False"]
 CreatedDateTime           [DateTime]
 ```
+##### NOTES:
+* **LocationTypes** - A comma separated string of location type names that match the Value of a DefinedValue in the Location Type (Category = Group) DefinedType. Most commonly used value for group type context would be "Meeting Location".
 
 
 #### namedlocation.csv
@@ -716,7 +736,7 @@ CreatedDateTime      [DateTime]
 ```
 ##### NOTES:
 * **EmailMessage** - This field often contains HTML text that can affect the structure and readability of a csv file if not properly handled when extracted. It is recommended to test your csv file for proper column structure before attempting to import.
-* **CommunicationType** - If left blank, value will default to "RecipientPreference".
+* **CommunicationType** - If left blank or invalid value provided, value will default to "RecipientPreference".
 * **SentDateTime** - Importing of communication data is recommended for historical purposes only. It is recommended precautions should be taken to ensure communications are imported in a way that will not be sent by Rock. It is recommended to ensure a past date is set for this field.
  
 
