@@ -167,27 +167,6 @@ IsPrivate                [Boolean: "True" or "False"]
 
 ### Financial Data
 
-#### account.csv
-Used to import financial accounts.
-```
-FinancialFundId*                 [Int or String]
-FinancialFundName*               [String]
-FinancialFundDescription         [String]
-FinancialFundGLAccount           [String]
-FinancialFundIsActive            [Boolean: "True" or "False"]
-FinancialFundStartDate           [DateTime]
-FinancialFundEndDate             [DateTime]
-FinancialFundOrder               [Int]
-FinancialFundParentId            [Int or String]
-FinancialFundPublicName          [String]
-FinancialFundIsTaxDeductible     [Boolean: "True" or "False"]
-FinancialFundCampusName          [String]
-```
-##### NOTES:
-* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
-* Order of columns in csv must match order of fields shown above.
-* **FinancialFundCampusName** - Provide the Name or Shortcode from an imported campus. If no campus match is found (including the case of a value not being provided), Bulldozer will search for any campus Names or Shotcodes found within the **FinancialFundName**. If still no campus match is found a new one will be created with the Name set to this value.
-
 #### bankaccount.csv
 Used to import bank about information for person records.
 ```
@@ -200,6 +179,26 @@ IndividualId*      [Int or String]
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **IndividualId** - Must match the PersonId of an imported person record.
+
+#### financial-account.csv
+Used to import financial accounts.
+```
+Id*                [Int or String]
+Name*              [String]
+Description        [String]
+IsTaxDeductible    [Boolean: "True" or "False"]
+CampusId           [Int or String]
+CampusName         [String]
+ParentAccountId    [Int or String]
+GLAccount          [String]
+IsActive           [Boolean: "True" or "False"]
+StartDate          [DateTime]
+EndDate            [DateTime]
+Order              [Int]
+PublicName         [String]
+```
+##### NOTES:
+* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a financial account to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
  
 
 #### financial-batch.csv
@@ -219,7 +218,7 @@ ModifiedByPersonId    [Int or String]
 ModifiedDateTime      [DateTime]
 ```
 ##### NOTES:
-* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a person to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
+* **Campus** - Bulldozer allows for both a CampusId and CampusName to be provided. While either field can be populated to use for matching a batch to a campus, it is best to provide both fields so Bulldozer can create a new campus if no match is found.
 * **EndDate** - If left blank, value will default to StartDate value.
 * **Status** - If left blank or invalid value provided, value will default to "Closed".
 
