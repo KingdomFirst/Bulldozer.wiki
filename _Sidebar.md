@@ -83,7 +83,7 @@
             <ul>
               <li>[[account.csv|Bulldozer-V2-CSV#accountcsv]]</li>
               <li>[[bankaccount.csv|Bulldozer-V2-CSV#bankaccountcsv]]</li>
-              <li>[[batch.csv|Bulldozer-V2-CSV#batchcsv]]</li>
+              <li>[[financial-batch.csv|Bulldozer-V2-CSV#financial-batchcsv]]</li>
               <li>[[financial-transaction.csv|Bulldozer-V2-CSV#financial-transactioncsv]]</li>
               <li>[[financial-transactiondetail.csv|Bulldozer-V2-CSV#financial-transactiondetailcsv]]</li>
               <li>[[pledge.csv|Bulldozer-V2-CSV#pledgecsv]]</li>
