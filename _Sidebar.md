@@ -99,6 +99,7 @@
               <li>[[group-attributevalue.csv|Bulldozer-V2-CSV#group-attributevaluecsv]]</li>
               <li>[[group-fundraising.csv|Bulldozer-V2-CSV#group-fundraisingcsv]]</li>
               <li>[[groupmember.csv|Bulldozer-V2-CSV#groupmembercsv]]</li>
+              <li>[[groupmember-historical.csv|Bulldozer-V2-CSV#groupmember-historicalcsv]]</li>
               <li>[[grouptype.csv|Bulldozer-V2-CSV#grouptypecsv]]</li>
               <li>[[namedlocation.csv|Bulldozer-V2-CSV#namedlocationcsv]]</li>
             </ul></details>
