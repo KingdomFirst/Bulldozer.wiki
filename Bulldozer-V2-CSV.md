@@ -731,8 +731,8 @@ RecipientStatus*           [String: "Pending","Delivered","Failed","Cancelled","
 ```
 ##### NOTES:
 * Importing of communication data is recommended for historical purposes only. It is recommended precautions should be taken to ensure communications are imported in a way that will not be sent by Rock. The following suggestions are in keeping with this recommendation:
-1. **SentDateTime** - It is recommended to ensure a past date is set for this field.
-2. **RecipientStatus** - It is recommended to only use values of "Delivered", "Failed", "Cancelled", or "Opened".
+    1. **SentDateTime** - It is recommended to ensure a past date is set for this field.
+    2. **RecipientStatus** - It is recommended to only use values of "Delivered", "Failed", "Cancelled", or "Opened".
 * **RecipientStatus** - If left blank, value will default to "Delivered".
 
 #### connectionrequest.csv
