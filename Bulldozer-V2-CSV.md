@@ -461,6 +461,29 @@ Note                  [String]
 * **GroupMemberStatus** - If invalid value provided, value will default to "Active".
  
 
+#### groupmember-historical.csv
+Used to import group member historical data.
+```
+ArchivedDateTime                [DateTime]
+IsLeader                        [Boolean: "True" or "False"]
+IsArchived                      [Boolean: "True" or "False"]
+GroupId*                        [Int or String]
+GroupMemberId*                  [Int or String]
+PersonId*                       [Int or String]
+Role*                           [String]
+IsArchived                      [Boolean: "True" or "False"]
+CurrentRowIndicator*            [Boolean: "True" or "False"]
+ExpireDateTime*                 [DateTime]
+EffectiveDateTime*              [DateTime]
+InactiveDateTime                [DateTime]
+GroupMemberStatusHistorical*    [String: "Inactive", "Active", or "Pending"]
+GroupMemberStatusCurrent        [String: "Inactive", "Active", or "Pending"]
+```
+##### NOTES:
+* **GroupMemberId** - Used to match an existing GroupMember record to apply the history to. If no valid match is found, GroupId, PersonId, Role, and GroupMemberStatusCurrent will be used to create a new GroupMember record respectively. The history will then be attached to that GroupMember record.
+* **GroupMemberStatusCurrent** - If invalid value provided, value will default to "Inactive".
+ 
+
 #### grouptype.csv
 Used to import group types.
 ```
