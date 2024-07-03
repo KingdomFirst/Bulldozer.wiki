@@ -8,7 +8,7 @@ Date and DateTime fields must be in a format recognized by C# as a valid represe
 It is important that identifier field values are consistent between import files to properly connect different types of data during import. Most identifier fields can be provided as a string or integer value. This "id" will be used in conjunction with a Bulldozer run specific prefix (set on the Bulldozer configuration screen before running) to set foreign key values for all imported data. Bulldozer uses these foreign keys to match records in most cases.  
   
 ##### Work In Progress
-Version 2 is a major rewrite and rebuild of most of Bulldozer, but not all. Due to the size of the effort, there are still some areas that use the legacy import functionality. We hope to update the rest at some point. Some of these legacy areas still use legacy naming conventions as well, so it may not be obvious which fields fields align with identifier fields in related import files. We have tried to provide as much information as possible to clarify what is needed in the notes for these files.
+Version 2 is a major rewrite and rebuild of most of Bulldozer, but not all. Due to the size of the effort, there are still some areas that use the legacy import functionality. We hope to update the rest at some point. Some of these legacy areas still use legacy naming conventions as well, so it may not be obvious which fields align with identifier fields in related import files. We have tried to provide as much information as possible to clarify what is needed in the notes for these files.
 
 ### Business Data
 
@@ -105,6 +105,48 @@ Extension              [String]
 ##### NOTES:
 * **PhoneType** - Provide string representation of the desired phone type. String must be a perfect match to corresponding Defined Value in core Phone Type defined type. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
 * **CountryCode** - Rock comes pre-configured with a Phone Country Code defined type with its defined values being used to determine how phone numbers from different country codes should be rendered in Rock. Upon installation, there are minimal country codes configured. Bulldozer maintains an ever growing library of country codes it supports. If Bulldozer detects a supported country code provided in this field it will check to see if it exists in Rock and create it if it does not. You can see a list of supported country codes [[here|https://github.com/KingdomFirst/Bulldozer/blob/BulldozerV2/Bulldozer.CSV/CSVPhoneCountryCode.cs]]. If you need support for a country code added to our library, either add it to your fork and submit a pull request for us to consider or contact us at sales@kingdomfirstsolutions.com to request a quote from us to add it. We only add to the library as needed when we do migrations.
+
+### Communication Data
+
+#### communication.csv
+Used to import communication records.
+```
+CommunicationId*     [Int or String]
+FromName             [String]
+FromEmail            [String]
+ReplyToEmail         [String]
+CCEmails             [String]
+BCCEmails            [String]
+Subject              [String]
+EmailMessage         [String]
+SMSMessage           [String]
+CommunicationType    [String: "Email","SMS","PushNotification, or "RecipientPreference"]
+IsBulkCommunication  [Boolean: "True" or "False"]
+SenderPersonId       [Int or String]
+SentDateTime         [DateTime]
+CreatedByPersonId    [Int or String]
+CreatedDateTime      [DateTime]
+```
+##### NOTES:
+* **EmailMessage** - This field often contains HTML text that can affect the structure and readability of a csv file if not properly handled when extracted. It is recommended to test your csv file for proper column structure before attempting to import.
+* **CommunicationType** - If left blank, value will default to "RecipientPreference".
+* **SentDateTime** - Importing of communication data is recommended for historical purposes only. It is recommended precautions should be taken to ensure communications are imported in a way that will not be sent by Rock. It is recommended to ensure a past date is set for this field.
+ 
+
+#### communication-recipient.csv
+Used to import recipients for communications.
+```
+CommunicationRecipientId*  [Int or String]
+CommunicationId*           [Int or String]
+RecipientPersonId*         [Int or String]
+SentDateTime*              [DateTime]
+RecipientStatus*           [String: "Pending","Delivered","Failed","Cancelled","Opened" or "Sending"]
+```
+##### NOTES:
+* Importing of communication data is recommended for historical purposes only. It is recommended precautions should be taken to ensure communications are imported in a way that will not be sent by Rock. The following suggestions are in keeping with this recommendation:
+1. **SentDateTime** - It is recommended to ensure a past date is set for this field.
+2. **RecipientStatus** - It is recommended to only use values of "Delivered", "Failed", "Cancelled", or "Opened".
+* **RecipientStatus** - If left blank, value will default to "Delivered".
 
 ### Entity Data
 
