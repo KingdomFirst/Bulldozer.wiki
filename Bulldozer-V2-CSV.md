@@ -746,10 +746,37 @@ ParentCategoryId              [Int or String]
 EntityType                    [String]
 EntityTypeQualifierColumn     [String]
 EntityTypeQualifierValue      [String]
-IconCssClass                  [String]
+IconCssClass                  [String]    
 ```
 ##### NOTES:
 * **EntityTypeName** - The full class name of the EntityType the category is for. Example: "Rock.Model.MetricCategory".
+* **ParentCategoryId** - The CategoryId matching a category from this same file, or one previously imported from a category.csv file. Order of categories in the csv file does not matter. All parent categories will be created and connected properly regardless of where they fall within the csv file.
+ 
+
+#### metric.csv
+```
+Id*                          [Int or String]
+Name*                        [String]    
+Description                  [String]    
+Subtitle                     [String]  
+CategoryId                   [Int or String]      
+IconCssClass                 [String]    
+Partition1Id                 [Int or String]      
+Partition1Label              [String]    
+Partition1EntityTypeName     [String]    
+Partition1IsRequired         [Boolean: "True" or "False"]    
+Partition2Id                 [Int or String]      
+Partition2Label              [String]    
+Partition2EntityTypeName     [String]    
+Partition2IsRequired         [Boolean: "True" or "False"]    
+Partition3Id                 [Int or String]      
+Partition3Label              [String]    
+Partition3EntityTypeName     [String]    
+Partition3IsRequired         [Boolean: "True" or "False"]    
+```
+##### NOTES:
+* **CategoryId** - The CategoryId matching an imported Category from a category.csv file.
+* **PartitionN Fields** - There are 3 sets of "PartitionNXx" fields. These fields are used to create up to 3 Partitions on each metric as they are being imported. The **PartitionNId** field is used to generate foreign keys that will allow properly mapping the metric values from a metricvalue.csv file to the correct partitions. The **PartitionNLabel** field is used to set the Label of the Partition. The **PartitionNEntityTypeName** field must be set to the full class name of the EntityType of the Partition. Example: "Rock.Model.Campus". The **PartitionNIsRequired** field is used to set the Partition as Required.
  
 
 #### schedule.csv
