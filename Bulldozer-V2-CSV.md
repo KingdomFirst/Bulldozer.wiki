@@ -510,19 +510,27 @@ CreatedDateTime           [DateTime]
 * **LocationTypes** - A comma separated string of location type names that match the Value of a DefinedValue in the Location Type (Category = Group) DefinedType. Most commonly used value for group type context would be "Meeting Location".
 
 
-#### namedlocation.csv
+#### location.csv
 ```
-NamedLocationId*                [Int or String]
-NamedLocationName*              [String]
-NamedLocationCreatedDate        [Date]
-NamedLocationType               [String: See not below]
-NamedLocationParent             [String]
-NamedLocationSoftRoomThreshold  [Int]
-NamedLocationFirmRoomThreshold  [Int]
+Id*                [Int or String]
+ParentLocationId   [Int or String]
+Name*              [String]
+IsActive           [Boolean: "True" or "False"]
+LocationType       [String: See not below]
+Street1            [String]
+Street2            [String]
+City               [String]
+State              [String]
+Country            [String: See Note below]
+PostalCode         [String]
+County             [String]
+CreatedDate        [DateTime]
+SoftRoomThreshold  [Int]
+FirmRoomThreshold  [Int]
 ```
 ##### NOTES:
-* **NamedLocationCreatedDate** - Date in "mm/dd/yyyy" format.
-* **NamedLocationType** - Guid of the Location Type defined value to use.
+* **LocationType** - Guid of the Location Type defined value to use.
+* **Country** - A 2 character string that matches the Value for the respective country defined value in the Countries defined type.
 
 ### Person Data
 
@@ -777,6 +785,22 @@ Partition3IsRequired         [Boolean: "True" or "False"]
 ##### NOTES:
 * **CategoryId** - The CategoryId matching an imported Category from a category.csv file.
 * **PartitionN Fields** - There are 3 sets of "PartitionNXx" fields. These fields are used to create up to 3 Partitions on each metric as they are being imported. The **PartitionNId** field is used to generate foreign keys that will allow properly mapping the metric values from a metricvalue.csv file to the correct partitions. The **PartitionNLabel** field is used to set the Label of the Partition. The **PartitionNEntityTypeName** field must be set to the full class name of the EntityType of the Partition. Example: "Rock.Model.Campus". The **PartitionNIsRequired** field is used to set the Partition as Required.
+ 
+
+#### metricvalue.csv
+```
+Id*                     [Int or String]
+MetricId*               [String]    
+Xvalue                  [String]    
+Yvalue                  [Decimal]  
+ValueDateTime           [DateTime]  
+Partition1EntityId      [Int or String]    
+Partition2EntityId      [Int or String]     
+Partition3EntityId      [Int or String]      
+Note                    [String]      
+```
+##### NOTES:
+* **PartitionNEntityId** - Bulldozer supports setting up to 3 partition values for each metric value imported. To do this, careful attention must be given between the metric.csv and metricvalue.csv files. The PartitionNEntityId value must be set to the entity id value of a previously imported entity of the entity type defined in the PartitionNEntityTypeName property of the corresponding metric in the metric.csv file. For example, if the **Partition1EntityTypeName** field of a metric in the **metric.csv** file is set to "Rock.Model.Location", then the **Partition1EntityId** of a corresponding value of that metric in the metricvalue.csv file must match a value 
  
 
 #### schedule.csv
