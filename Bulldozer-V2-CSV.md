@@ -734,6 +734,37 @@ BenevolenceResultCreatedDate       [DateTime]
 * All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
 * Order of columns in csv must match order of fields shown above.
 * **BenevolenceResultType** - Provide string representation of the Value for the desired Benevolence Result Type defined value. If string does not match an existing Defined Value exactly, a new Defined Value will be created and used.
+ 
+
+#### category.csv
+```
+Id*                           [Int or String]
+Name*                         [String]  
+Description                   [String]
+EntityTypeName*               [String]
+ParentCategoryId              [Int or String]
+EntityType                    [String]
+EntityTypeQualifierColumn     [String]
+EntityTypeQualifierValue      [String]
+IconCssClass                  [String]
+```
+##### NOTES:
+* **EntityTypeName** - The full class name of the EntityType the category is for. Example: "Rock.Model.MetricCategory".
+ 
+
+#### schedule.csv
+```
+Id*            [Int or String]
+Name           [String]    
+MeetingDay     [String]
+MeetingTime    [String]
+IsActive       [Boolean: "True" or "False"]
+IsServiceTime  [Boolean: "True" or "False"]
+Description    [String]
+```
+##### NOTES:
+* **MeetingDay** - The day of the week to set for the schedule. Example: "Sunday".
+* **MeetingTime** - The time to set for the schedule in "hh:mm:ss.ssssss" format. Example: "19:00:00.0000000" for 7:00 PM.
 
 ### Communication Data
 
