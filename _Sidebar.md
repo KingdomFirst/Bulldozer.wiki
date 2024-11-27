@@ -120,6 +120,7 @@
             <ul>
               <li>[[benevolencerequest.csv|Bulldozer-V2-CSV#benevolenceequestcsv]]</li>
               <li>[[benevolenceresult.csv|Bulldozer-V2-CSV#benevolenceresultcsv]]</li>
+              <li>[[category.csv|Bulldozer-V2-CSV#categorycsv]]</li>
               <li>[[communication.csv|Bulldozer-V2-CSV#communicationcsv]]</li>
               <li>[[communication-recipient.csv|Bulldozer-V2-CSV#communication-recipientcsv]]</li>
               <li>[[connectionrequest.csv|Bulldozer-V2-CSV#connectionrequestcsv]]</li>
