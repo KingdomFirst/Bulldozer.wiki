@@ -145,24 +145,26 @@ AttributeValueId        [Int or String]
 * **EntityTypeName** - The full class name of the EntityType to set for the attribute. Example: "Rock.Model.FinancialAccount".
  
 
-#### notes.csv
+#### entity-notes.csv
 Used to add notes to entity records.
 ```
-NoteType*                [String]
-EntityTypeName*          [String]
-EntityForeignId*         [Int or String]
-NoteCaption              [String]
-NoteText                 [String]
-NoteDate                 [DateTime]
-CreatedById              [Int or String]
-IsAlert                  [Boolean: "True" or "False"]
-IsPrivate                [Boolean: "True" or "False"]
+Id*                  [Int or String]      
+NoteType*            [String]
+Caption              [String]
+IsAlert              [Boolean: "True"/"False" or 1/0]
+IsPrivateNote        [Boolean: "True"/"False" or 1/0]
+NotificationSent     [Boolean: "True"/"False" or 1/0]
+Text                 [String]
+EntityTypeName*      [String]
+EntityId*            [Int or String]
+DateTime             [DateTime]
+CreatedByPersonId    [Int or String]
 ```
 ##### NOTES:
 * **NoteType** - The name of the Note Type in Rock to use for this note. If a matching Note Type does not already exist, it will be created and used.
-* **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.Person"  
-* **EntityForeignId** - Must match a valid imported record of the entity type provided in **EntityTypeName**  
-* **CreatedById** - The ForeignId of the person record who created the note
+* **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.GroupMember"  
+* **EntityId** - Must match a valid imported record of the entity type provided in **EntityTypeName**  
+* **CreatedByPersonId** - The import Id of an imported person record that created the note
  
 
 ### Financial Data
@@ -626,6 +628,27 @@ AttributeValueId        [String]
 ```
 ##### NOTES:
 * Attribute Values provided for attributes with field type of defined value will be compared to the Values of the respective defined values. The string must match exactly. If a value is encountered that doesn't match an existing defined value, a new defined value will be created and used.
+ 
+
+#### person-notes.csv
+Used to add notes to entity records.
+```
+Id*                  [Int or String]      
+NoteType*            [String]
+Caption              [String]
+IsAlert              [Boolean: "True"/"False" or 1/0]
+IsPrivateNote        [Boolean: "True"/"False" or 1/0]
+NotificationSent     [Boolean: "True"/"False" or 1/0]
+Text                 [String]
+PersonId*            [Int or String]
+DateTime             [DateTime]
+CreatedByPersonId    [Int or String]
+```
+##### NOTES:
+* **NoteType** - The name of the Note Type in Rock to use for this note. If a matching Note Type does not already exist, it will be created and used.
+* **EntityTypeName** - The full class name of the EntityType. Example: "Rock.Model.GroupMember"  
+* **PersonId** - The import Id of an imported person record whom this note is for.
+* **CreatedByPersonId** - The import Id of an imported person record that created the note
  
 
 #### person-phone.csv
