@@ -782,65 +782,7 @@ IconCssClass                  [String]
 ##### NOTES:
 * **EntityTypeName** - The full class name of the EntityType the category is for. Example: "Rock.Model.MetricCategory".
 * **ParentCategoryId** - The CategoryId matching a category from this same file, or one previously imported from a category.csv file. Order of categories in the csv file does not matter. All parent categories will be created and connected properly regardless of where they fall within the csv file.
- 
 
-#### metric.csv
-```
-Id*                          [Int or String]
-Name*                        [String]    
-Description                  [String]    
-Subtitle                     [String]  
-CategoryId                   [Int or String]      
-IconCssClass                 [String]    
-Partition1Id                 [Int or String]      
-Partition1Label              [String]    
-Partition1EntityTypeName     [String]    
-Partition1IsRequired         [Boolean: "True" or "False"]    
-Partition2Id                 [Int or String]      
-Partition2Label              [String]    
-Partition2EntityTypeName     [String]    
-Partition2IsRequired         [Boolean: "True" or "False"]    
-Partition3Id                 [Int or String]      
-Partition3Label              [String]    
-Partition3EntityTypeName     [String]    
-Partition3IsRequired         [Boolean: "True" or "False"]    
-```
-##### NOTES:
-* **CategoryId** - The CategoryId matching an imported Category from a category.csv file.
-* **PartitionN Fields** - There are 3 sets of "PartitionNXx" fields. These fields are used to create up to 3 Partitions on each metric as they are being imported. The **PartitionNId** field is used to generate foreign keys that will allow properly mapping the metric values from a metricvalue.csv file to the correct partitions. The **PartitionNLabel** field is used to set the Label of the Partition. The **PartitionNEntityTypeName** field must be set to the full class name of the EntityType of the Partition. Example: "Rock.Model.Campus". The **PartitionNIsRequired** field is used to set the Partition as Required.
- 
-
-#### metricvalue.csv
-```
-Id*                     [Int or String]
-MetricId*               [String]    
-Xvalue                  [String]    
-Yvalue                  [Decimal]  
-ValueDateTime           [DateTime]  
-Partition1EntityId      [Int or String]    
-Partition2EntityId      [Int or String]     
-Partition3EntityId      [Int or String]      
-Note                    [String]      
-```
-##### NOTES:
-* **PartitionNEntityId** - Bulldozer supports setting up to 3 partition values for each metric value imported. To do this, careful attention must be given between the metric.csv and metricvalue.csv files. The PartitionNEntityId value must be set to the entity id value of a previously imported entity of the entity type defined in the PartitionNEntityTypeName property of the corresponding metric in the metric.csv file. For example, if the **Partition1EntityTypeName** field of a metric in the **metric.csv** file is set to "Rock.Model.Location", then the **Partition1EntityId** of a corresponding value of that metric in the metricvalue.csv file must match a value 
- 
-
-#### schedule.csv
-```
-Id*            [Int or String]
-Name           [String]    
-MeetingDay     [String]
-MeetingTime    [String]
-IsActive       [Boolean: "True" or "False"]
-IsServiceTime  [Boolean: "True" or "False"]
-Description    [String]
-```
-##### NOTES:
-* **MeetingDay** - The day of the week to set for the schedule. Example: "Sunday".
-* **MeetingTime** - The time to set for the schedule in "hh:mm:ss.ssssss" format. Example: "19:00:00.0000000" for 7:00 PM.
-
-### Communication Data
 
 #### communication.csv
 Used to import communication records.
@@ -996,6 +938,48 @@ Longitude*                       [String]
 * Order of columns in csv must match order of fields shown above.
 * **GroupType** - Provide the Id, Guid, Name, or imported GroupTypeId for the group type.
 * **GroupCampus** - Provide the Name, Shortcode, or CampusId from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
+ 
+
+#### metric.csv
+```
+Id*                          [Int or String]
+Name*                        [String]    
+Description                  [String]    
+Subtitle                     [String]  
+CategoryId                   [Int or String]      
+IconCssClass                 [String]    
+Partition1Id                 [Int or String]      
+Partition1Label              [String]    
+Partition1EntityTypeName     [String]    
+Partition1IsRequired         [Boolean: "True" or "False"]    
+Partition2Id                 [Int or String]      
+Partition2Label              [String]    
+Partition2EntityTypeName     [String]    
+Partition2IsRequired         [Boolean: "True" or "False"]    
+Partition3Id                 [Int or String]      
+Partition3Label              [String]    
+Partition3EntityTypeName     [String]    
+Partition3IsRequired         [Boolean: "True" or "False"]    
+```
+##### NOTES:
+* **CategoryId** - The CategoryId matching an imported Category from a category.csv file.
+* **PartitionN Fields** - There are 3 sets of "PartitionNXx" fields. These fields are used to create up to 3 Partitions on each metric as they are being imported. The **PartitionNId** field is used to generate foreign keys that will allow properly mapping the metric values from a metricvalue.csv file to the correct partitions. The **PartitionNLabel** field is used to set the Label of the Partition. The **PartitionNEntityTypeName** field must be set to the full class name of the EntityType of the Partition. Example: "Rock.Model.Campus". The **PartitionNIsRequired** field is used to set the Partition as Required.
+ 
+
+#### metricvalue.csv
+```
+Id*                     [Int or String]
+MetricId*               [String]    
+Xvalue                  [String]    
+Yvalue                  [Decimal]  
+ValueDateTime           [DateTime]  
+Partition1EntityId      [Int or String]    
+Partition2EntityId      [Int or String]     
+Partition3EntityId      [Int or String]      
+Note                    [String]      
+```
+##### NOTES:
+* **PartitionNEntityId** - Bulldozer supports setting up to 3 partition values for each metric value imported. To do this, careful attention must be given between the metric.csv and metricvalue.csv files. The PartitionNEntityId value must be set to the entity id value of a previously imported entity of the entity type defined in the PartitionNEntityTypeName property of the corresponding metric in the metric.csv file. For example, if the **Partition1EntityTypeName** field of a metric in the **metric.csv** file is set to "Rock.Model.Location", then the **Partition1EntityId** of a corresponding value of that metric in the metricvalue.csv file must match a valid location Id from an imported location.csv file.
 
 
 #### prayerrequest.csv
@@ -1024,28 +1008,6 @@ PrayerRequestCampus                [String]
 * Order of columns in csv must match order of fields shown above.
 * **PrayerRequestCategory** - The name of the Category for the prayer request. If matching an existing category, it must be a category with EntityType set to Prayer Request. If a matching category does not exist, a new one will be created.
 * **PrayerRequestCampus** - Provide the Name or Shortcode from an imported campus. If no campus match is found, a new one will be created with the Name set to this value.
-
-
-#### metrics.csv
-Used to import metrics and metric values.
-```
-MetricId*         [Int or String]
-MetricName*       [String]
-MetricCategory    [String]
-PartitionCampus   [Int or String]
-PartitionService  [DateTime]
-PartitionGroup    [Int or String]
-MetricValue       [Decimal]
-MetricValueId     [Int or String]
-MetricValueDate   [Date: "mm/dd/yyyy"]
-MetricValueNote   [String]
-```
-##### NOTES:
-* All columns are required.  If a column is not needed, it must still be included in the CSV and the values should be left blank.
-* Order of columns in csv must match order of fields shown above.
-* **PartitionCampus** - Provide the Name, Shortcode, or CampusId from an imported campus to create a "Campus" partition on the imported metric and add a partition value to the metric value for the campus provided.
-* **PartitionService** - Provide a DateTime string to create a "Service" partition on the imported metric and add a partition value to the metric value for the matching metric scheduled for the date. If a matching schedule does not exist, one will be created.
-* **PartitionGroup** - Provide the GroupId from an existing imported group to create a "Group" partition on the imported metric and add a partition value to the metric value for the GroupId provided.
  
 
 #### relationship.csv
@@ -1065,6 +1027,21 @@ GroupMemberActive        [Boolean: "True" or "False"]
 * **GroupMemberGroupId** - This should be the imported PersonId of the person the relationship belongs to. In Rock, this is the person who owns the KnownRelationship group.
 * **GroupMemberPersonId** - This should be the imported PersonId of the person the relationship is targeting. In Rock, this is the person who does not own the KnownRelationship group.
 * **GroupMemberRole** - Set to the desired Group Role of the KnownRelationship group type to connect the GroupMemberPersonId person to within the relationship group.
+ 
+
+#### schedule.csv
+```
+Id*            [Int or String]
+Name           [String]    
+MeetingDay     [String]
+MeetingTime    [String]
+IsActive       [Boolean: "True" or "False"]
+IsServiceTime  [Boolean: "True" or "False"]
+Description    [String]
+```
+##### NOTES:
+* **MeetingDay** - The day of the week to set for the schedule. Example: "Sunday".
+* **MeetingTime** - The time to set for the schedule in "hh:mm:ss.ssssss" format. Example: "19:00:00.0000000" for 7:00 PM.
  
 
 #### userlogin.csv
