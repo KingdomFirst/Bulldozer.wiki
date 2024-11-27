@@ -76,7 +76,7 @@
             <ul>
               <li>[[entityattribute.csv|Bulldozer-V2-CSV#entityattributecsv]]</li>
               <li>[[entityattributevalue.csv|Bulldozer-V2-CSV#entity-attributevaluecsv]]</li>
-              <li>[[notes.csv|Bulldozer-V2-CSV#notescsv]]</li>
+              <li>[[entity-notes.csv|Bulldozer-V2-CSV#entity-notescsv]]</li>
             </ul></details>
           </li>
           <li><details><summary>[[Financial Data|Bulldozer-V2-CSV#financial-data]]</summary>
@@ -110,6 +110,7 @@
               <li>[[person-address.csv|Bulldozer-V2-CSV#person-addresscsv]]</li>
               <li>[[person-attribute.csv|Bulldozer-V2-CSV#person-attributecsv]]</li>
               <li>[[person-attributevalue.csv|Bulldozer-V2-CSV#person-attributevaluecsv]]</li>
+              <li>[[person-notes.csv|Bulldozer-V2-CSV#person-notescsv]]</li>
               <li>[[person-phone.csv|Bulldozer-V2-CSV#person-phonecsv]]</li>
               <li>[[person-search-key.csv|Bulldozer-V2-CSV#person-search-keycsv]]</li>
               <li>[[personhistory.csv|Bulldozer-V2-CSV#personhistorycsv]]</li>
@@ -127,9 +128,11 @@
               <li>[[contentchannel.csv|Bulldozer-V2-CSV#contentchannelcsv]]</li>
               <li>[[contentchannelitem.csv|Bulldozer-V2-CSV#contentchannelitemcsv]]</li>
               <li>[[grouppolygon.csv|Bulldozer-V2-CSV#grouppolygoncsv]]</li>
+              <li>[[metric.csv|Bulldozer-V2-CSV#metriccsv]]</li>
+              <li>[[metricvalue.csv|Bulldozer-V2-CSV#metricvaluecsv]]</li>
               <li>[[prayerrequest.csv|Bulldozer-V2-CSV#prayerrequestcsv]]</li>
-              <li>[[metrics.csv|Bulldozer-V2-CSV#metricscsv]]</li>
               <li>[[relationship.csv|Bulldozer-V2-CSV#relationshipcsv]]</li>
+              <li>[[schedule.csv|Bulldozer-V2-CSV#schedulecsv]]</li>
               <li>[[userlogin.csv|Bulldozer-V2-CSV#userlogincsv]]</li>
             </ul></details>
           </li>
